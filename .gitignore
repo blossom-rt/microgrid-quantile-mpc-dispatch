@@ -1,0 +1,19 @@
+# Python cache and notebook checkpoints
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Rendered PDF inspection pages
+results/pdf_pages/
+
+# LaTeX build temporary files under paper/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.xdv
+paper/*.synctex.gz
+paper/*.bbl
+paper/*.blg
