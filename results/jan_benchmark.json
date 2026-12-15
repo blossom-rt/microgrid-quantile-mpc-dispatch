@@ -1,0 +1,2481 @@
+{
+  "active_strategy_version": "v2",
+  "v2_policy_parameters": {
+    "no_rec_quantiles": [
+      0.93,
+      0.87,
+      0.74
+    ],
+    "no_rec_damping": [
+      0.49,
+      0.43,
+      0.44
+    ],
+    "no_rec_solar_scale": 0.7,
+    "rec_h0_quantiles": [
+      0.8,
+      0.75,
+      0.68
+    ],
+    "rec_h0_damping": [
+      0.29,
+      0.35,
+      0.4
+    ],
+    "rec_h0_solar_scale": 0.82,
+    "rec_intra_base_quantiles": [
+      0.77,
+      0.74,
+      0.67
+    ],
+    "rec_intra_damping": [
+      0.21,
+      0.25,
+      0.29
+    ],
+    "no_rec_base_floor_addon_kwh": 570.0,
+    "no_rec_taper_end_slot": 124,
+    "no_rec_pre_eve_ratio": 0.88,
+    "no_rec_pre_eve_bounds_kwh": [
+      6600.0,
+      10550.0
+    ],
+    "rec_h0_base_floor_addon_kwh": 420.0,
+    "rec_intra_base_floor_addon_kwh": 320.0,
+    "rec_pre_eve_ratio": 0.82,
+    "rec_pre_eve_bounds_kwh": [
+      6200.0,
+      9950.0
+    ],
+    "p4_cheap_aft_ratio_threshold": 0.3333333333333333,
+    "p4_pre_eve_boost_base_kwh": 900.0,
+    "p4_pre_eve_boost_per_slot_kwh": 120.0,
+    "p4_pre_eve_min_target_kwh": 10000.0,
+    "p4_18h_duck_floor_boost_kwh": 500.0
+  },
+  "benchmark_window": {
+    "cold_start": [
+      "2025-01-01",
+      "2025-01-07"
+    ],
+    "eval_walk_forward": [
+      "2025-01-08",
+      "2025-01-31"
+    ]
+  },
+  "total_benchmark_walltime_sec": 164.7531369999997,
+  "zero_leakage_audit": {
+    "all_passed": true,
+    "max_abs_diff_across_all_routes": 0.0,
+    "checks": [
+      {
+        "route": "A",
+        "strategy_version": "v2",
+        "hour": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      {
+        "route": "A",
+        "strategy_version": "v2",
+        "hour": 12,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      {
+        "route": "A",
+        "strategy_version": "v2",
+        "hour": 18,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      {
+        "route": "B",
+        "strategy_version": "v2",
+        "hour": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      {
+        "route": "B",
+        "strategy_version": "v2",
+        "hour": 12,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      {
+        "route": "C",
+        "strategy_version": "v2",
+        "hour": 0,
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      {
+        "route": "C",
+        "strategy_version": "v2",
+        "hour": 12,
+        "max_abs_diff": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "problem1_reference": {
+    "option_1A_steady_state_optimal": {
+      "total_purchase_kwh": 59482.69899835391,
+      "total_cost_yuan": 35118.59858928963,
+      "E_0_kwh": 8550.0,
+      "E_144_kwh": 8550.0,
+      "total_charge_kwh": 20740.666131687245,
+      "total_discharge_kwh": 16799.939566666668,
+      "total_curtailment_kwh": 9.094947017729282e-13,
+      "max_simultaneous_uc_ud": 0.0,
+      "cost_saving_vs_fixed6000_yuan": 8.35000000000582
+    },
+    "option_1B_fixed_6000": {
+      "total_purchase_kwh": 59482.69899835391,
+      "total_cost_yuan": 35126.948589289634,
+      "E_0_kwh": 6000.0,
+      "E_144_kwh": 6000.0,
+      "total_charge_kwh": 20740.66613168725,
+      "total_discharge_kwh": 16799.939566666668,
+      "total_curtailment_kwh": 1.0231815394945443e-12,
+      "max_simultaneous_uc_ud": 0.0
+    }
+  },
+  "horse_race": {
+    "P2": {
+      "start_soc_jan8_kwh": 3850.8910961679894,
+      "oracle": {
+        "oracle_total_cost_yuan": 1163805.5612894865,
+        "oracle_total_purchase_kwh": 1894753.3389550613,
+        "oracle_end_soc_kwh": 5609.051710908576
+      },
+      "routes": {
+        "A": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3850.8910961679894,
+          "end_soc_jan31_kwh": 6181.306678979722,
+          "total_plan_cost_yuan": 1263287.0336084943,
+          "total_sched_adj_cost_yuan": 1263287.0336084943,
+          "total_adj_friction_yuan": 0.0,
+          "total_emg_cost_yuan": 8114.13486778372,
+          "actual_total_cost_yuan": 1271401.168476278,
+          "soc_adjusted_total_cost_yuan": 1270288.6280770437,
+          "total_plan_kwh": 2008520.4027281625,
+          "total_final_sched_kwh": 2008520.4027281625,
+          "total_adj_up_kwh": 0.0,
+          "total_adj_dn_kwh": 0.0,
+          "total_emg_kwh": 1192.3432244523178,
+          "total_curt_kwh": 124417.02209695338,
+          "emg_trigger_days": 4,
+          "emg_trigger_slots": 11,
+          "worst3_days_mean_cost_yuan": 64980.123191028244,
+          "daily_cvar90_cost_yuan": 65244.47643836813,
+          "mean_solve_ms_per_day": 11.941024999941874,
+          "p99_solve_ms_per_day": 14.56137299999682,
+          "projected_334d_runtime_sec": 3.988302349980586,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 65921.41,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 64978.1,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-26",
+              "actual_total_cost_yuan": 64040.86,
+              "emg_kwh": 972.01,
+              "emg_cost_yuan": 6693.93
+            }
+          ],
+          "oracle_regret_pct": 9.245153208202279
+        },
+        "B": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3850.8910961679894,
+          "end_soc_jan31_kwh": 5535.29119537603,
+          "total_plan_cost_yuan": 1307249.3493702966,
+          "total_sched_adj_cost_yuan": 1307249.3493702966,
+          "total_adj_friction_yuan": 0.0,
+          "total_emg_cost_yuan": 9441.665578161907,
+          "actual_total_cost_yuan": 1316691.0149484584,
+          "soc_adjusted_total_cost_yuan": 1315886.8823410964,
+          "total_plan_kwh": 2028206.1251889463,
+          "total_final_sched_kwh": 2028206.1251889463,
+          "total_adj_up_kwh": 0.0,
+          "total_adj_dn_kwh": 0.0,
+          "total_emg_kwh": 1407.5390552456442,
+          "total_curt_kwh": 154124.54933089597,
+          "emg_trigger_days": 1,
+          "emg_trigger_slots": 4,
+          "worst3_days_mean_cost_yuan": 69321.83451013027,
+          "daily_cvar90_cost_yuan": 69615.21906761454,
+          "mean_solve_ms_per_day": 366.7805374997594,
+          "p99_solve_ms_per_day": 849.0439790005074,
+          "projected_334d_runtime_sec": 122.50469952491964,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 71145.88,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-13",
+              "actual_total_cost_yuan": 68495.2,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 68324.42,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "oracle_regret_pct": 13.136683544420958
+        },
+        "C": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3850.8910961679894,
+          "end_soc_jan31_kwh": 5609.051710908576,
+          "total_plan_cost_yuan": 1299901.8241458586,
+          "total_sched_adj_cost_yuan": 1299901.8241458586,
+          "total_adj_friction_yuan": 0.0,
+          "total_emg_cost_yuan": 8516.962934818182,
+          "actual_total_cost_yuan": 1308418.7870806768,
+          "soc_adjusted_total_cost_yuan": 1307579.4412031996,
+          "total_plan_kwh": 2023303.8979671556,
+          "total_final_sched_kwh": 2023303.8979671556,
+          "total_adj_up_kwh": 0.0,
+          "total_adj_dn_kwh": 0.0,
+          "total_emg_kwh": 1241.784791129837,
+          "total_curt_kwh": 148004.65013478886,
+          "emg_trigger_days": 2,
+          "emg_trigger_slots": 4,
+          "worst3_days_mean_cost_yuan": 68984.78887415274,
+          "daily_cvar90_cost_yuan": 69230.40280806483,
+          "mean_solve_ms_per_day": 826.5030583334768,
+          "p99_solve_ms_per_day": 2052.1098240003084,
+          "projected_334d_runtime_sec": 276.0520214833813,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 70426.97,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-13",
+              "actual_total_cost_yuan": 68282.74,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 68244.66,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "oracle_regret_pct": 12.42589231408725
+        }
+      },
+      "recommended_winner": "A"
+    },
+    "P3": {
+      "start_soc_jan8_kwh": 3790.6842284016298,
+      "oracle": {
+        "oracle_total_cost_yuan": 1163800.4502157331,
+        "oracle_total_purchase_kwh": 1894740.2655269762,
+        "oracle_end_soc_kwh": 5537.078757865716
+      },
+      "routes": {
+        "A": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3790.6842284016298,
+          "end_soc_jan31_kwh": 5519.648680239269,
+          "total_plan_cost_yuan": 1223941.4201401742,
+          "total_sched_adj_cost_yuan": 1228102.5138206354,
+          "total_adj_friction_yuan": 20843.859169778036,
+          "total_emg_cost_yuan": 3646.7871009995597,
+          "actual_total_cost_yuan": 1231749.300921635,
+          "soc_adjusted_total_cost_yuan": 1230923.8932923276,
+          "total_plan_kwh": 1971968.7931054719,
+          "total_final_sched_kwh": 1940361.6398434562,
+          "total_adj_up_kwh": 14089.863571728421,
+          "total_adj_dn_kwh": 45697.01683374393,
+          "total_emg_kwh": 693.3080092331743,
+          "total_curt_kwh": 50595.97116167467,
+          "emg_trigger_days": 8,
+          "emg_trigger_slots": 25,
+          "worst3_days_mean_cost_yuan": 63414.735009273434,
+          "daily_cvar90_cost_yuan": 63595.38843404345,
+          "mean_solve_ms_per_day": 113.50507500014828,
+          "p99_solve_ms_per_day": 145.72468699909223,
+          "projected_334d_runtime_sec": 37.91069505004953,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 63825.88,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 63631.3,
+              "emg_kwh": 14.95,
+              "emg_cost_yuan": 86.83
+            },
+            {
+              "date": "2025-01-12",
+              "actual_total_cost_yuan": 62787.02,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "oracle_regret_pct": 5.83853105515694
+        },
+        "B": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3790.6842284016298,
+          "end_soc_jan31_kwh": 5537.078757865716,
+          "total_plan_cost_yuan": 1312539.4256348275,
+          "total_sched_adj_cost_yuan": 1306433.9859856686,
+          "total_adj_friction_yuan": 19484.5121851522,
+          "total_emg_cost_yuan": 1589.0406278151354,
+          "actual_total_cost_yuan": 1308023.026613484,
+          "soc_adjusted_total_cost_yuan": 1307189.2978651177,
+          "total_plan_kwh": 2037971.1114516326,
+          "total_final_sched_kwh": 1988768.897448907,
+          "total_adj_up_kwh": 9141.999632221516,
+          "total_adj_dn_kwh": 58344.213634947235,
+          "total_emg_kwh": 319.9695212292345,
+          "total_curt_kwh": 112640.20586018339,
+          "emg_trigger_days": 3,
+          "emg_trigger_slots": 6,
+          "worst3_days_mean_cost_yuan": 73488.49363463648,
+          "daily_cvar90_cost_yuan": 74884.68290972454,
+          "mean_solve_ms_per_day": 1136.0650291665024,
+          "p99_solve_ms_per_day": 1759.6104769976955,
+          "projected_334d_runtime_sec": 379.4457197416118,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 76683.31,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 75810.51,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-13",
+              "actual_total_cost_yuan": 67971.66,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "oracle_regret_pct": 12.392380186054773
+        },
+        "C": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3790.6842284016298,
+          "end_soc_jan31_kwh": 5595.091790774805,
+          "total_plan_cost_yuan": 1300264.7409848769,
+          "total_sched_adj_cost_yuan": 1289679.9171044466,
+          "total_adj_friction_yuan": 13347.198857529682,
+          "total_emg_cost_yuan": 365.0054220652956,
+          "actual_total_cost_yuan": 1290044.9225265118,
+          "soc_adjusted_total_cost_yuan": 1289183.498356235,
+          "total_plan_kwh": 2022093.4965764615,
+          "total_final_sched_kwh": 1976869.3577718157,
+          "total_adj_up_kwh": 2035.4684656309578,
+          "total_adj_dn_kwh": 47259.60727027656,
+          "total_emg_kwh": 61.27233995555616,
+          "total_curt_kwh": 99720.4326312159,
+          "emg_trigger_days": 3,
+          "emg_trigger_slots": 4,
+          "worst3_days_mean_cost_yuan": 69158.61712213459,
+          "daily_cvar90_cost_yuan": 69489.49340695381,
+          "mean_solve_ms_per_day": 861.9195375004741,
+          "p99_solve_ms_per_day": 1810.063825000743,
+          "projected_334d_runtime_sec": 287.8811255251584,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 71292.02,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 68239.47,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-12",
+              "actual_total_cost_yuan": 67944.36,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "oracle_regret_pct": 10.847604697813686
+        }
+      },
+      "recommended_winner": "A"
+    },
+    "P4_2": {
+      "start_soc_jan8_kwh": 9279.385823417142,
+      "oracle": {
+        "oracle_total_cost_yuan": 1300800.1731094895,
+        "oracle_total_purchase_kwh": 1894038.08574758,
+        "oracle_end_soc_kwh": 8513.527262965134
+      },
+      "routes": {
+        "A": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 9279.385823417142,
+          "end_soc_jan31_kwh": 8412.022809119022,
+          "total_plan_cost_yuan": 1428871.7369297503,
+          "total_sched_adj_cost_yuan": 1428871.7369297503,
+          "total_adj_friction_yuan": 0.0,
+          "total_emg_cost_yuan": 3526.605965474202,
+          "actual_total_cost_yuan": 1432398.3428952242,
+          "soc_adjusted_total_cost_yuan": 1432815.0626367603,
+          "total_plan_kwh": 2023832.4145976023,
+          "total_final_sched_kwh": 2023832.4145976023,
+          "total_adj_up_kwh": 0.0,
+          "total_adj_dn_kwh": 0.0,
+          "total_emg_kwh": 503.1676519432674,
+          "total_curt_kwh": 144415.1664774971,
+          "emg_trigger_days": 4,
+          "emg_trigger_slots": 8,
+          "worst3_days_mean_cost_yuan": 76686.89842410157,
+          "daily_cvar90_cost_yuan": 76855.80710280755,
+          "mean_solve_ms_per_day": 14.518820833397209,
+          "p99_solve_ms_per_day": 20.61886900004538,
+          "projected_334d_runtime_sec": 4.849286158354667,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 77289.85,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 76540.23,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-13",
+              "actual_total_cost_yuan": 76230.62,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "oracle_regret_pct": 10.11670912305898
+        },
+        "B": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 9279.385823417142,
+          "end_soc_jan31_kwh": 8513.527262965134,
+          "total_plan_cost_yuan": 1481522.5856601812,
+          "total_sched_adj_cost_yuan": 1481522.5856601812,
+          "total_adj_friction_yuan": 0.0,
+          "total_emg_cost_yuan": 10468.49508053052,
+          "actual_total_cost_yuan": 1491991.0807407117,
+          "soc_adjusted_total_cost_yuan": 1492359.033231311,
+          "total_plan_kwh": 2030363.0599181121,
+          "total_final_sched_kwh": 2030363.0599181121,
+          "total_adj_up_kwh": 0.0,
+          "total_adj_dn_kwh": 0.0,
+          "total_emg_kwh": 1341.2674522299137,
+          "total_curt_kwh": 159104.55819310277,
+          "emg_trigger_days": 1,
+          "emg_trigger_slots": 6,
+          "worst3_days_mean_cost_yuan": 84028.83065486317,
+          "daily_cvar90_cost_yuan": 84736.59469930005,
+          "mean_solve_ms_per_day": 376.7561541665903,
+          "p99_solve_ms_per_day": 884.7471999998561,
+          "projected_334d_runtime_sec": 125.83655549164116,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 89375.7,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-13",
+              "actual_total_cost_yuan": 81481.0,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-14",
+              "actual_total_cost_yuan": 81229.8,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "oracle_regret_pct": 14.697946047638592
+        },
+        "C": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 9279.385823417142,
+          "end_soc_jan31_kwh": 9325.551423166156,
+          "total_plan_cost_yuan": 1471300.321798603,
+          "total_sched_adj_cost_yuan": 1471300.321798603,
+          "total_adj_friction_yuan": 0.0,
+          "total_emg_cost_yuan": 9496.786115986792,
+          "actual_total_cost_yuan": 1480797.1079145903,
+          "soc_adjusted_total_cost_yuan": 1480774.9279086664,
+          "total_plan_kwh": 2028805.5448821934,
+          "total_final_sched_kwh": 2028805.5448821934,
+          "total_adj_up_kwh": 0.0,
+          "total_adj_dn_kwh": 0.0,
+          "total_emg_kwh": 1207.962481229278,
+          "total_curt_kwh": 155482.81611493483,
+          "emg_trigger_days": 2,
+          "emg_trigger_slots": 4,
+          "worst3_days_mean_cost_yuan": 83084.62753714388,
+          "daily_cvar90_cost_yuan": 83679.9178460399,
+          "mean_solve_ms_per_day": 487.29083333341805,
+          "p99_solve_ms_per_day": 1168.9908470008231,
+          "projected_334d_runtime_sec": 162.75513833336163,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 86796.19,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-13",
+              "actual_total_cost_yuan": 81555.07,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-14",
+              "actual_total_cost_yuan": 80902.61,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "oracle_regret_pct": 13.837400895698549
+        }
+      },
+      "recommended_winner": "A"
+    },
+    "P4_3": {
+      "start_soc_jan8_kwh": 9231.572643556445,
+      "oracle": {
+        "oracle_total_cost_yuan": 1301622.4873651392,
+        "oracle_total_purchase_kwh": 1896479.6159858555,
+        "oracle_end_soc_kwh": 10663.091297552559
+      },
+      "routes": {
+        "A": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 9231.572643556445,
+          "end_soc_jan31_kwh": 7779.272668393712,
+          "total_plan_cost_yuan": 1369047.7082517508,
+          "total_sched_adj_cost_yuan": 1375046.4052190948,
+          "total_adj_friction_yuan": 23518.919615987892,
+          "total_emg_cost_yuan": 4690.742159610837,
+          "actual_total_cost_yuan": 1379737.147378706,
+          "soc_adjusted_total_cost_yuan": 1380434.8968334396,
+          "total_plan_kwh": 1970377.9356501594,
+          "total_final_sched_kwh": 1938700.3308085778,
+          "total_adj_up_kwh": 13950.614372608896,
+          "total_adj_dn_kwh": 45628.2192141903,
+          "total_emg_kwh": 682.303524759779,
+          "total_curt_kwh": 53408.7355733027,
+          "emg_trigger_days": 9,
+          "emg_trigger_slots": 25,
+          "worst3_days_mean_cost_yuan": 73926.09564851956,
+          "daily_cvar90_cost_yuan": 73966.79849236885,
+          "mean_solve_ms_per_day": 48.638466666488966,
+          "p99_solve_ms_per_day": 65.54397900123149,
+          "projected_334d_runtime_sec": 16.245247866607315,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-12",
+              "actual_total_cost_yuan": 74009.7,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 74001.59,
+              "emg_kwh": 14.95,
+              "emg_cost_yuan": 110.75
+            },
+            {
+              "date": "2025-01-15",
+              "actual_total_cost_yuan": 73767.0,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "oracle_regret_pct": 6.001329937967914
+        },
+        "B": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 9231.572643556445,
+          "end_soc_jan31_kwh": 10800.0,
+          "total_plan_cost_yuan": 1497164.2742176796,
+          "total_sched_adj_cost_yuan": 1478477.38597527,
+          "total_adj_friction_yuan": 30057.997753323572,
+          "total_emg_cost_yuan": 30.334995429266844,
+          "actual_total_cost_yuan": 1478507.720970699,
+          "soc_adjusted_total_cost_yuan": 1477754.1787607812,
+          "total_plan_kwh": 2060010.2777788765,
+          "total_final_sched_kwh": 1994610.8843206,
+          "total_adj_up_kwh": 6214.617313507406,
+          "total_adj_dn_kwh": 71614.01077178423,
+          "total_emg_kwh": 4.194059664693214,
+          "total_curt_kwh": 116916.33779758503,
+          "emg_trigger_days": 2,
+          "emg_trigger_slots": 2,
+          "worst3_days_mean_cost_yuan": 86605.94460450103,
+          "daily_cvar90_cost_yuan": 88147.65699160766,
+          "mean_solve_ms_per_day": 992.6538458332743,
+          "p99_solve_ms_per_day": 2197.348061998964,
+          "projected_334d_runtime_sec": 331.5463845083136,
+          "min_soc_observed_kwh": 1561.2465870092462,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 90652.44,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 88527.13,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-13",
+              "actual_total_cost_yuan": 80638.27,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "oracle_regret_pct": 13.58959570248566
+        },
+        "C": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 9231.572643556445,
+          "end_soc_jan31_kwh": 10663.091297552559,
+          "total_plan_cost_yuan": 1478422.1441554811,
+          "total_sched_adj_cost_yuan": 1462610.3626116542,
+          "total_adj_friction_yuan": 18478.370418349015,
+          "total_emg_cost_yuan": 36.2002263601038,
+          "actual_total_cost_yuan": 1462646.5628380144,
+          "soc_adjusted_total_cost_yuan": 1461958.7976535833,
+          "total_plan_kwh": 2031044.2078965052,
+          "total_final_sched_kwh": 1979308.4465166763,
+          "total_adj_up_kwh": 1788.8539837154417,
+          "total_adj_dn_kwh": 53524.615363544515,
+          "total_emg_kwh": 5.049550336184097,
+          "total_curt_kwh": 101638.43269209578,
+          "emg_trigger_days": 1,
+          "emg_trigger_slots": 1,
+          "worst3_days_mean_cost_yuan": 83039.72245160381,
+          "daily_cvar90_cost_yuan": 83524.53465909683,
+          "mean_solve_ms_per_day": 883.9399291663691,
+          "p99_solve_ms_per_day": 2021.8057560004672,
+          "projected_334d_runtime_sec": 295.23593634156725,
+          "min_soc_observed_kwh": 1411.6247522523192,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 86399.89,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 81561.39,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-13",
+              "actual_total_cost_yuan": 81157.89,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "oracle_regret_pct": 12.371027470402314
+        }
+      },
+      "recommended_winner": "A"
+    }
+  },
+  "p3_epoch_ablation": {
+    "base_route": "A",
+    "configs": {
+      "M0_00h_only": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 3790.6842284016298,
+        "end_soc_jan31_kwh": 6181.31934674517,
+        "total_plan_cost_yuan": 1260020.5267170547,
+        "total_sched_adj_cost_yuan": 1260020.5267170547,
+        "total_adj_friction_yuan": 0.0,
+        "total_emg_cost_yuan": 5721.2251760457175,
+        "actual_total_cost_yuan": 1265741.7518931006,
+        "soc_adjusted_total_cost_yuan": 1264600.4626876034,
+        "total_plan_kwh": 2004484.1204926153,
+        "total_final_sched_kwh": 2004484.1204926153,
+        "total_adj_up_kwh": 0.0,
+        "total_adj_dn_kwh": 0.0,
+        "total_emg_kwh": 841.1683213828009,
+        "total_curt_kwh": 119617.52739031563,
+        "emg_trigger_days": 2,
+        "emg_trigger_slots": 6,
+        "worst3_days_mean_cost_yuan": 65473.9775134018,
+        "daily_cvar90_cost_yuan": 65836.16480916415,
+        "mean_solve_ms_per_day": 15.834891666600015,
+        "p99_solve_ms_per_day": 26.075562000023638,
+        "projected_334d_runtime_sec": 5.288853816644405,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-08",
+            "actual_total_cost_yuan": 67565.73,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-09",
+            "actual_total_cost_yuan": 64826.7,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-13",
+            "actual_total_cost_yuan": 64029.5,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          }
+        ],
+        "hours_label": "{00:00}"
+      },
+      "M1_00_06h": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 3790.6842284016298,
+        "end_soc_jan31_kwh": 5695.273424625091,
+        "total_plan_cost_yuan": 1224280.2818193007,
+        "total_sched_adj_cost_yuan": 1225957.8995470074,
+        "total_adj_friction_yuan": 11461.2041371586,
+        "total_emg_cost_yuan": 47481.52387224454,
+        "actual_total_cost_yuan": 1273439.423419252,
+        "soc_adjusted_total_cost_yuan": 1272530.172536975,
+        "total_plan_kwh": 1972754.3563463078,
+        "total_final_sched_kwh": 1960100.1123219088,
+        "total_adj_up_kwh": 9601.10188750202,
+        "total_adj_dn_kwh": 22255.345911900975,
+        "total_emg_kwh": 7262.230173681704,
+        "total_curt_kwh": 77451.21455324594,
+        "emg_trigger_days": 12,
+        "emg_trigger_slots": 49,
+        "worst3_days_mean_cost_yuan": 70686.42873721987,
+        "daily_cvar90_cost_yuan": 71451.67606660143,
+        "mean_solve_ms_per_day": 26.79660000004939,
+        "p99_solve_ms_per_day": 40.289870999149564,
+        "projected_334d_runtime_sec": 8.950064400016498,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-19",
+            "actual_total_cost_yuan": 73137.17,
+            "emg_kwh": 2415.97,
+            "emg_cost_yuan": 16020.85
+          },
+          {
+            "date": "2025-01-26",
+            "actual_total_cost_yuan": 69835.25,
+            "emg_kwh": 1943.65,
+            "emg_cost_yuan": 13046.04
+          },
+          {
+            "date": "2025-01-23",
+            "actual_total_cost_yuan": 69086.87,
+            "emg_kwh": 1327.7,
+            "emg_cost_yuan": 9001.58
+          }
+        ],
+        "hours_label": "{00:00, 06:00}"
+      },
+      "M2_00_12h": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 3790.6842284016298,
+        "end_soc_jan31_kwh": 5644.576657532157,
+        "total_plan_cost_yuan": 1224316.8119989415,
+        "total_sched_adj_cost_yuan": 1219879.424131846,
+        "total_adj_friction_yuan": 13349.816085317558,
+        "total_emg_cost_yuan": 24010.95825742383,
+        "actual_total_cost_yuan": 1243890.3823892698,
+        "soc_adjusted_total_cost_yuan": 1243005.3341436028,
+        "total_plan_kwh": 1972839.8592221593,
+        "total_final_sched_kwh": 1941629.968319467,
+        "total_adj_up_kwh": 6028.542015498878,
+        "total_adj_dn_kwh": 37238.43291819081,
+        "total_emg_kwh": 3872.874155243504,
+        "total_curt_kwh": 55548.84704771155,
+        "emg_trigger_days": 13,
+        "emg_trigger_slots": 45,
+        "worst3_days_mean_cost_yuan": 63889.27370997855,
+        "daily_cvar90_cost_yuan": 63949.475757882734,
+        "mean_solve_ms_per_day": 23.84646666663078,
+        "p99_solve_ms_per_day": 26.51379100007034,
+        "projected_334d_runtime_sec": 7.96471986665468,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-15",
+            "actual_total_cost_yuan": 64003.61,
+            "emg_kwh": 392.16,
+            "emg_cost_yuan": 2547.0
+          },
+          {
+            "date": "2025-01-08",
+            "actual_total_cost_yuan": 63983.67,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-09",
+            "actual_total_cost_yuan": 63680.54,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          }
+        ],
+        "hours_label": "{00:00, 12:00}"
+      },
+      "M3_00_18h": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 3790.6842284016298,
+        "end_soc_jan31_kwh": 5519.648680239269,
+        "total_plan_cost_yuan": 1223980.5581422807,
+        "total_sched_adj_cost_yuan": 1236568.7789816256,
+        "total_adj_friction_yuan": 5748.855529968569,
+        "total_emg_cost_yuan": 4637.178890239218,
+        "actual_total_cost_yuan": 1241205.957871865,
+        "soc_adjusted_total_cost_yuan": 1240380.5502425577,
+        "total_plan_kwh": 1972059.9188612958,
+        "total_final_sched_kwh": 1977016.3496630997,
+        "total_adj_up_kwh": 7037.990306137759,
+        "total_adj_dn_kwh": 2081.5595043339845,
+        "total_emg_kwh": 895.0119746040887,
+        "total_curt_kwh": 88717.00164860478,
+        "emg_trigger_days": 9,
+        "emg_trigger_slots": 25,
+        "worst3_days_mean_cost_yuan": 63906.68217691754,
+        "daily_cvar90_cost_yuan": 64151.54702140155,
+        "mean_solve_ms_per_day": 21.386799999921397,
+        "p99_solve_ms_per_day": 22.71520499842154,
+        "projected_334d_runtime_sec": 7.143191199973747,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-08",
+            "actual_total_cost_yuan": 65330.56,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-23",
+            "actual_total_cost_yuan": 63351.8,
+            "emg_kwh": 237.66,
+            "emg_cost_yuan": 1139.18
+          },
+          {
+            "date": "2025-01-09",
+            "actual_total_cost_yuan": 63037.69,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          }
+        ],
+        "hours_label": "{00:00, 18:00}"
+      },
+      "M4_00_06_12h": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 3790.6842284016298,
+        "end_soc_jan31_kwh": 5644.576657532157,
+        "total_plan_cost_yuan": 1224323.1894835993,
+        "total_sched_adj_cost_yuan": 1220607.7542326732,
+        "total_adj_friction_yuan": 17890.628636058118,
+        "total_emg_cost_yuan": 23748.520724702666,
+        "actual_total_cost_yuan": 1244356.2749573756,
+        "soc_adjusted_total_cost_yuan": 1243471.2267117086,
+        "total_plan_kwh": 1972854.714765271,
+        "total_final_sched_kwh": 1937383.1931202011,
+        "total_adj_up_kwh": 9841.87590779974,
+        "total_adj_dn_kwh": 45313.397552869435,
+        "total_emg_kwh": 3777.1095582781327,
+        "total_curt_kwh": 50513.25417298855,
+        "emg_trigger_days": 13,
+        "emg_trigger_slots": 45,
+        "worst3_days_mean_cost_yuan": 64112.12445986626,
+        "daily_cvar90_cost_yuan": 64188.13030118894,
+        "mean_solve_ms_per_day": 37.927179167430346,
+        "p99_solve_ms_per_day": 48.687295002673636,
+        "projected_334d_runtime_sec": 12.667677841921735,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-12",
+            "actual_total_cost_yuan": 64462.02,
+            "emg_kwh": 429.26,
+            "emg_cost_yuan": 2782.75
+          },
+          {
+            "date": "2025-01-15",
+            "actual_total_cost_yuan": 64048.4,
+            "emg_kwh": 392.16,
+            "emg_cost_yuan": 2547.0
+          },
+          {
+            "date": "2025-01-19",
+            "actual_total_cost_yuan": 63825.95,
+            "emg_kwh": 690.79,
+            "emg_cost_yuan": 4336.69
+          }
+        ],
+        "hours_label": "{00:00, 06:00, 12:00}"
+      },
+      "M5_00_06_18h": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 3790.6842284016298,
+        "end_soc_jan31_kwh": 5519.648680239269,
+        "total_plan_cost_yuan": 1224004.1045818315,
+        "total_sched_adj_cost_yuan": 1240028.1501979278,
+        "total_adj_friction_yuan": 16566.25534302144,
+        "total_emg_cost_yuan": 3725.2628445992113,
+        "actual_total_cost_yuan": 1243753.4130425265,
+        "soc_adjusted_total_cost_yuan": 1242928.005413219,
+        "total_plan_kwh": 1972114.7673112166,
+        "total_final_sched_kwh": 1966591.484170441,
+        "total_adj_up_kwh": 17035.960624505948,
+        "total_adj_dn_kwh": 22559.243765281422,
+        "total_emg_kwh": 706.145526589571,
+        "total_curt_kwh": 77544.01079374735,
+        "emg_trigger_days": 8,
+        "emg_trigger_slots": 25,
+        "worst3_days_mean_cost_yuan": 63384.91989659305,
+        "daily_cvar90_cost_yuan": 63491.49175647248,
+        "mean_solve_ms_per_day": 38.22719999971014,
+        "p99_solve_ms_per_day": 60.968192998661834,
+        "projected_334d_runtime_sec": 12.767884799903186,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-08",
+            "actual_total_cost_yuan": 63994.59,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-23",
+            "actual_total_cost_yuan": 63172.58,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-12",
+            "actual_total_cost_yuan": 62987.59,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          }
+        ],
+        "hours_label": "{00:00, 06:00, 18:00}"
+      },
+      "M6_00_12_18h": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 3790.6842284016298,
+        "end_soc_jan31_kwh": 5519.648680239269,
+        "total_plan_cost_yuan": 1223940.2084180892,
+        "total_sched_adj_cost_yuan": 1227194.2105041642,
+        "total_adj_friction_yuan": 16258.76582337391,
+        "total_emg_cost_yuan": 4558.703146639564,
+        "actual_total_cost_yuan": 1231752.9136508042,
+        "soc_adjusted_total_cost_yuan": 1230927.5060214968,
+        "total_plan_kwh": 1971965.9705522808,
+        "total_final_sched_kwh": 1944509.1097955157,
+        "total_adj_up_kwh": 10194.5330349213,
+        "total_adj_dn_kwh": 37651.39379168636,
+        "total_emg_kwh": 882.1744572476919,
+        "total_curt_kwh": 55631.56403639767,
+        "emg_trigger_days": 9,
+        "emg_trigger_slots": 25,
+        "worst3_days_mean_cost_yuan": 63399.73627694819,
+        "daily_cvar90_cost_yuan": 63627.65873238894,
+        "mean_solve_ms_per_day": 33.81917500011392,
+        "p99_solve_ms_per_day": 38.14839100215977,
+        "projected_334d_runtime_sec": 11.29560445003805,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-08",
+            "actual_total_cost_yuan": 64043.11,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-09",
+            "actual_total_cost_yuan": 63641.42,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-23",
+            "actual_total_cost_yuan": 62514.68,
+            "emg_kwh": 237.66,
+            "emg_cost_yuan": 1139.18
+          }
+        ],
+        "hours_label": "{00:00, 12:00, 18:00}"
+      },
+      "M7_all_00_06_12_18h": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 3790.6842284016298,
+        "end_soc_jan31_kwh": 5519.648680239269,
+        "total_plan_cost_yuan": 1223941.4201401742,
+        "total_sched_adj_cost_yuan": 1228102.5138206354,
+        "total_adj_friction_yuan": 20843.859169778036,
+        "total_emg_cost_yuan": 3646.7871009995597,
+        "actual_total_cost_yuan": 1231749.300921635,
+        "soc_adjusted_total_cost_yuan": 1230923.8932923276,
+        "total_plan_kwh": 1971968.7931054719,
+        "total_final_sched_kwh": 1940361.6398434562,
+        "total_adj_up_kwh": 14089.863571728421,
+        "total_adj_dn_kwh": 45697.01683374393,
+        "total_emg_kwh": 693.3080092331743,
+        "total_curt_kwh": 50595.97116167467,
+        "emg_trigger_days": 8,
+        "emg_trigger_slots": 25,
+        "worst3_days_mean_cost_yuan": 63414.735009273434,
+        "daily_cvar90_cost_yuan": 63595.38843404345,
+        "mean_solve_ms_per_day": 46.092825000035496,
+        "p99_solve_ms_per_day": 51.42038600233718,
+        "projected_334d_runtime_sec": 15.395003550011856,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-08",
+            "actual_total_cost_yuan": 63825.88,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-09",
+            "actual_total_cost_yuan": 63631.3,
+            "emg_kwh": 14.95,
+            "emg_cost_yuan": 86.83
+          },
+          {
+            "date": "2025-01-12",
+            "actual_total_cost_yuan": 62787.02,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          }
+        ],
+        "hours_label": "{00:00, 06:00, 12:00, 18:00}"
+      },
+      "M7_PVOnly_no18h_load_fb": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 3790.6842284016298,
+        "end_soc_jan31_kwh": 5723.24964255668,
+        "total_plan_cost_yuan": 1223592.6386992775,
+        "total_sched_adj_cost_yuan": 1227215.731401312,
+        "total_adj_friction_yuan": 19765.56197765811,
+        "total_emg_cost_yuan": 5391.338053980545,
+        "actual_total_cost_yuan": 1232607.0694552923,
+        "soc_adjusted_total_cost_yuan": 1231684.4627265746,
+        "total_plan_kwh": 1971153.088448702,
+        "total_final_sched_kwh": 1940043.723128434,
+        "total_adj_up_kwh": 13453.285476337325,
+        "total_adj_dn_kwh": 44562.650796605,
+        "total_emg_kwh": 996.3407005497745,
+        "total_curt_kwh": 50565.989870350786,
+        "emg_trigger_days": 9,
+        "emg_trigger_slots": 31,
+        "worst3_days_mean_cost_yuan": 63280.86129885467,
+        "daily_cvar90_cost_yuan": 63509.411547956115,
+        "mean_solve_ms_per_day": 46.99160833365568,
+        "p99_solve_ms_per_day": 54.135524001521844,
+        "projected_334d_runtime_sec": 15.695197183440996,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-08",
+            "actual_total_cost_yuan": 63826.47,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-09",
+            "actual_total_cost_yuan": 63623.02,
+            "emg_kwh": 14.95,
+            "emg_cost_yuan": 86.83
+          },
+          {
+            "date": "2025-01-12",
+            "actual_total_cost_yuan": 62393.09,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          }
+        ],
+        "hours_label": "{00,06,12,18} (18h仅更新光伏无负荷修正)"
+      }
+    },
+    "key_takeaway": "在 1 月验证集 24 天内，相比不作日内调整的 M0（1,265,741.75 元）：仅引入 06:00 预报（M1=1,273,439.42 元）相对 M0 净差为 -7,697.67 元；同时引入 06:00 与 12:00 白昼双预报（M4=1,244,356.27 元）相对 M0 净收益为 +21,385.48 元（+1.69%）；在此基础上继续引入 18:00 预报（M7=1,231,749.30 元）相对 M4 的边际净收益为 +12,606.97 元，全周期相对 M0 净收益 +33,992.45 元（+2.69%）。"
+  },
+  "v1_vs_v2_jan_comparison": {
+    "all_problems_strictly_pareto_improved": true,
+    "problems": {
+      "P2": {
+        "v1_actual_total_cost_yuan": 1272103.68855198,
+        "v2_actual_total_cost_yuan": 1271401.168476278,
+        "delta_actual_total_cost_yuan": -702.5200757021084,
+        "v1_soc_adjusted_total_cost_yuan": 1271022.1824568247,
+        "v2_soc_adjusted_total_cost_yuan": 1270288.6280770437,
+        "delta_soc_adjusted_total_cost_yuan": -733.5543797810096,
+        "v1_emg_cost_yuan": 11655.038947767905,
+        "v2_emg_cost_yuan": 8114.13486778372,
+        "delta_emg_cost_yuan": -3540.904079984185,
+        "delta_emg_cost_pct": -30.38088586278225,
+        "v1_emg_days": 4,
+        "v2_emg_days": 4,
+        "v1_emg_kwh": 1711.658545043495,
+        "v2_emg_kwh": 1192.3432244523178
+      },
+      "P3": {
+        "v1_actual_total_cost_yuan": 1232796.5194609938,
+        "v2_actual_total_cost_yuan": 1231749.300921635,
+        "delta_actual_total_cost_yuan": -1047.2185393588152,
+        "v1_soc_adjusted_total_cost_yuan": 1231978.0515900962,
+        "v2_soc_adjusted_total_cost_yuan": 1230923.8932923276,
+        "delta_soc_adjusted_total_cost_yuan": -1054.1582977685612,
+        "v1_emg_cost_yuan": 9474.74944012189,
+        "v2_emg_cost_yuan": 3646.7871009995597,
+        "delta_emg_cost_yuan": -5827.96233912233,
+        "delta_emg_cost_pct": -61.51046395425688,
+        "v1_emg_days": 11,
+        "v2_emg_days": 8,
+        "v1_emg_kwh": 1787.7575317236601,
+        "v2_emg_kwh": 693.3080092331743
+      },
+      "P4_2": {
+        "v1_actual_total_cost_yuan": 1434021.1721269407,
+        "v2_actual_total_cost_yuan": 1432398.3428952242,
+        "delta_actual_total_cost_yuan": -1622.8292317164596,
+        "v1_soc_adjusted_total_cost_yuan": 1434464.5184288837,
+        "v2_soc_adjusted_total_cost_yuan": 1432815.0626367603,
+        "delta_soc_adjusted_total_cost_yuan": -1649.4557921234518,
+        "v1_emg_cost_yuan": 3700.3291563437506,
+        "v2_emg_cost_yuan": 3526.605965474202,
+        "delta_emg_cost_yuan": -173.7231908695485,
+        "delta_emg_cost_pct": -4.694803719602129,
+        "v1_emg_days": 4,
+        "v2_emg_days": 4,
+        "v1_emg_kwh": 536.0814867366169,
+        "v2_emg_kwh": 503.1676519432674
+      },
+      "P4_3": {
+        "v1_actual_total_cost_yuan": 1381328.5849009724,
+        "v2_actual_total_cost_yuan": 1379737.147378706,
+        "delta_actual_total_cost_yuan": -1591.4375222665258,
+        "v1_soc_adjusted_total_cost_yuan": 1382030.6978273185,
+        "v2_soc_adjusted_total_cost_yuan": 1380434.8968334396,
+        "delta_soc_adjusted_total_cost_yuan": -1595.80099387886,
+        "v1_emg_cost_yuan": 10736.142670409132,
+        "v2_emg_cost_yuan": 4690.742159610837,
+        "delta_emg_cost_yuan": -6045.400510798295,
+        "delta_emg_cost_pct": -56.308868989423715,
+        "v1_emg_days": 11,
+        "v2_emg_days": 9,
+        "v1_emg_kwh": 1536.43221090689,
+        "v2_emg_kwh": 682.303524759779
+      }
+    }
+  },
+  "baseline_v1": {
+    "strategy_version": "v1",
+    "routes_A_jan8_31": {
+      "P2": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 3764.144245055687,
+        "end_soc_jan31_kwh": 6029.5529068808,
+        "total_plan_cost_yuan": 1260448.6496042118,
+        "total_sched_adj_cost_yuan": 1260448.6496042118,
+        "total_adj_friction_yuan": 0.0,
+        "total_emg_cost_yuan": 11655.038947767905,
+        "actual_total_cost_yuan": 1272103.68855198,
+        "soc_adjusted_total_cost_yuan": 1271022.1824568247,
+        "total_plan_kwh": 2004982.7617125385,
+        "total_final_sched_kwh": 2004982.7617125385,
+        "total_adj_up_kwh": 0.0,
+        "total_adj_dn_kwh": 0.0,
+        "total_emg_kwh": 1711.658545043495,
+        "total_curt_kwh": 120755.38814087596,
+        "emg_trigger_days": 4,
+        "emg_trigger_slots": 10,
+        "worst3_days_mean_cost_yuan": 65770.02128624501,
+        "daily_cvar90_cost_yuan": 66058.23412940631,
+        "mean_solve_ms_per_day": 11.705491666665088,
+        "p99_solve_ms_per_day": 13.592632999589114,
+        "projected_334d_runtime_sec": 3.9096342166661393,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-26",
+            "actual_total_cost_yuan": 66395.41,
+            "emg_kwh": 1347.47,
+            "emg_cost_yuan": 9259.69
+          },
+          {
+            "date": "2025-01-08",
+            "actual_total_cost_yuan": 65932.75,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-09",
+            "actual_total_cost_yuan": 64981.9,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          }
+        ]
+      },
+      "P3": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 3706.9361069619054,
+        "end_soc_jan31_kwh": 5421.363989026555,
+        "total_plan_cost_yuan": 1218888.0031202754,
+        "total_sched_adj_cost_yuan": 1223321.770020872,
+        "total_adj_friction_yuan": 19652.60315201731,
+        "total_emg_cost_yuan": 9474.74944012189,
+        "actual_total_cost_yuan": 1232796.5194609938,
+        "soc_adjusted_total_cost_yuan": 1231978.0515900962,
+        "total_plan_kwh": 1962780.782903119,
+        "total_final_sched_kwh": 1935600.0320119255,
+        "total_adj_up_kwh": 14626.707323940456,
+        "total_adj_dn_kwh": 41807.458215133556,
+        "total_emg_kwh": 1787.7575317236601,
+        "total_curt_kwh": 46216.97412199555,
+        "emg_trigger_days": 11,
+        "emg_trigger_slots": 37,
+        "worst3_days_mean_cost_yuan": 63383.10958312991,
+        "daily_cvar90_cost_yuan": 63521.6953923566,
+        "mean_solve_ms_per_day": 45.74736666654644,
+        "p99_solve_ms_per_day": 61.11481000016283,
+        "projected_334d_runtime_sec": 15.279620466626511,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-08",
+            "actual_total_cost_yuan": 63816.72,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-09",
+            "actual_total_cost_yuan": 63416.5,
+            "emg_kwh": 11.27,
+            "emg_cost_yuan": 65.44
+          },
+          {
+            "date": "2025-01-19",
+            "actual_total_cost_yuan": 62916.1,
+            "emg_kwh": 486.04,
+            "emg_cost_yuan": 2634.18
+          }
+        ]
+      },
+      "P4_2": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 9211.725613892526,
+        "end_soc_jan31_kwh": 8288.941914196093,
+        "total_plan_cost_yuan": 1430320.8429705969,
+        "total_sched_adj_cost_yuan": 1430320.8429705969,
+        "total_adj_friction_yuan": 0.0,
+        "total_emg_cost_yuan": 3700.3291563437506,
+        "actual_total_cost_yuan": 1434021.1721269407,
+        "soc_adjusted_total_cost_yuan": 1434464.5184288837,
+        "total_plan_kwh": 2025543.7842747078,
+        "total_final_sched_kwh": 2025543.7842747078,
+        "total_adj_up_kwh": 0.0,
+        "total_adj_dn_kwh": 0.0,
+        "total_emg_kwh": 536.0814867366169,
+        "total_curt_kwh": 145630.2092003367,
+        "emg_trigger_days": 4,
+        "emg_trigger_slots": 8,
+        "worst3_days_mean_cost_yuan": 76915.61520385469,
+        "daily_cvar90_cost_yuan": 77087.98746855874,
+        "mean_solve_ms_per_day": 13.806416666587515,
+        "p99_solve_ms_per_day": 17.632827999968868,
+        "projected_334d_runtime_sec": 4.61134316664023,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-08",
+            "actual_total_cost_yuan": 77489.85,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-09",
+            "actual_total_cost_yuan": 76767.65,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-13",
+            "actual_total_cost_yuan": 76489.35,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          }
+        ]
+      },
+      "P4_3": {
+        "n_eval_days": 24,
+        "start_soc_jan8_kwh": 9159.854530696559,
+        "end_soc_jan31_kwh": 7698.472399078974,
+        "total_plan_cost_yuan": 1371300.792854158,
+        "total_sched_adj_cost_yuan": 1370592.442230563,
+        "total_adj_friction_yuan": 23064.41880609191,
+        "total_emg_cost_yuan": 10736.142670409132,
+        "actual_total_cost_yuan": 1381328.5849009724,
+        "soc_adjusted_total_cost_yuan": 1382030.6978273185,
+        "total_plan_kwh": 1969225.6008408254,
+        "total_final_sched_kwh": 1933135.5470684834,
+        "total_adj_up_kwh": 11030.831865558323,
+        "total_adj_dn_kwh": 47120.88563789986,
+        "total_emg_kwh": 1536.43221090689,
+        "total_curt_kwh": 47824.78431813122,
+        "emg_trigger_days": 11,
+        "emg_trigger_slots": 33,
+        "worst3_days_mean_cost_yuan": 73861.67756216075,
+        "daily_cvar90_cost_yuan": 73924.03059006523,
+        "mean_solve_ms_per_day": 46.56284166670351,
+        "p99_solve_ms_per_day": 52.92222799966112,
+        "projected_334d_runtime_sec": 15.551989116678973,
+        "min_soc_observed_kwh": 1200.0,
+        "max_soc_observed_kwh": 10800.0,
+        "worst3_days_detail": [
+          {
+            "date": "2025-01-08",
+            "actual_total_cost_yuan": 74080.76,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          },
+          {
+            "date": "2025-01-09",
+            "actual_total_cost_yuan": 73825.38,
+            "emg_kwh": 11.27,
+            "emg_cost_yuan": 83.47
+          },
+          {
+            "date": "2025-01-12",
+            "actual_total_cost_yuan": 73678.89,
+            "emg_kwh": 0.0,
+            "emg_cost_yuan": 0.0
+          }
+        ]
+      }
+    },
+    "archived_horse_race": {
+      "P2": {
+        "start_soc_jan8_kwh": 3764.144245055687,
+        "oracle": {
+          "oracle_total_cost_yuan": 1163847.0166457791,
+          "oracle_total_purchase_kwh": 1894849.724345186,
+          "oracle_end_soc_kwh": 5609.051710908576
+        },
+        "routes": {
+          "A": {
+            "n_eval_days": 24,
+            "start_soc_jan8_kwh": 3764.144245055687,
+            "end_soc_jan31_kwh": 6029.5529068808,
+            "total_plan_cost_yuan": 1260448.6496042118,
+            "total_sched_adj_cost_yuan": 1260448.6496042118,
+            "total_adj_friction_yuan": 0.0,
+            "total_emg_cost_yuan": 11655.038947767905,
+            "actual_total_cost_yuan": 1272103.68855198,
+            "soc_adjusted_total_cost_yuan": 1271022.1824568247,
+            "total_plan_kwh": 2004982.7617125385,
+            "total_final_sched_kwh": 2004982.7617125385,
+            "total_adj_up_kwh": 0.0,
+            "total_adj_dn_kwh": 0.0,
+            "total_emg_kwh": 1711.658545043495,
+            "total_curt_kwh": 120755.38814087596,
+            "emg_trigger_days": 4,
+            "emg_trigger_slots": 10,
+            "worst3_days_mean_cost_yuan": 65770.02128624501,
+            "daily_cvar90_cost_yuan": 66058.23412940631,
+            "mean_solve_ms_per_day": 30.36206666623305,
+            "p99_solve_ms_per_day": 62.25323299826414,
+            "projected_334d_runtime_sec": 10.140930266521838,
+            "min_soc_observed_kwh": 1200.0,
+            "max_soc_observed_kwh": 10800.0,
+            "worst3_days_detail": [
+              {
+                "date": "2025-01-26",
+                "actual_total_cost_yuan": 66395.41,
+                "emg_kwh": 1347.47,
+                "emg_cost_yuan": 9259.69
+              },
+              {
+                "date": "2025-01-08",
+                "actual_total_cost_yuan": 65932.75,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-09",
+                "actual_total_cost_yuan": 64981.9,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              }
+            ],
+            "oracle_regret_pct": 9.301623869621451
+          },
+          "B": {
+            "n_eval_days": 24,
+            "start_soc_jan8_kwh": 3764.144245055687,
+            "end_soc_jan31_kwh": 5535.29119537603,
+            "total_plan_cost_yuan": 1307290.7579355058,
+            "total_sched_adj_cost_yuan": 1307290.7579355058,
+            "total_adj_friction_yuan": 0.0,
+            "total_emg_cost_yuan": 9441.665578161907,
+            "actual_total_cost_yuan": 1316732.4235136681,
+            "soc_adjusted_total_cost_yuan": 1315886.8779595853,
+            "total_plan_kwh": 2028302.510579071,
+            "total_final_sched_kwh": 2028302.510579071,
+            "total_adj_up_kwh": 0.0,
+            "total_adj_dn_kwh": 0.0,
+            "total_emg_kwh": 1407.5390552456442,
+            "total_curt_kwh": 154124.54933089597,
+            "emg_trigger_days": 1,
+            "emg_trigger_slots": 4,
+            "worst3_days_mean_cost_yuan": 69335.63736520013,
+            "daily_cvar90_cost_yuan": 69632.47263645189,
+            "mean_solve_ms_per_day": 685.6685583332668,
+            "p99_solve_ms_per_day": 1452.4119739998423,
+            "projected_334d_runtime_sec": 229.0132984833111,
+            "min_soc_observed_kwh": 1200.0,
+            "max_soc_observed_kwh": 10800.0,
+            "worst3_days_detail": [
+              {
+                "date": "2025-01-08",
+                "actual_total_cost_yuan": 71187.29,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-13",
+                "actual_total_cost_yuan": 68495.2,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-09",
+                "actual_total_cost_yuan": 68324.42,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              }
+            ],
+            "oracle_regret_pct": 13.136211605242288
+          },
+          "C": {
+            "n_eval_days": 24,
+            "start_soc_jan8_kwh": 3764.144245055687,
+            "end_soc_jan31_kwh": 5609.051710908576,
+            "total_plan_cost_yuan": 1299943.2795021513,
+            "total_sched_adj_cost_yuan": 1299943.2795021513,
+            "total_adj_friction_yuan": 0.0,
+            "total_emg_cost_yuan": 8516.962934818182,
+            "actual_total_cost_yuan": 1308460.2424369694,
+            "soc_adjusted_total_cost_yuan": 1307579.4836127711,
+            "total_plan_kwh": 2023400.2833572803,
+            "total_final_sched_kwh": 2023400.2833572803,
+            "total_adj_up_kwh": 0.0,
+            "total_adj_dn_kwh": 0.0,
+            "total_emg_kwh": 1241.784791129837,
+            "total_curt_kwh": 148004.65013478888,
+            "emg_trigger_days": 2,
+            "emg_trigger_slots": 4,
+            "worst3_days_mean_cost_yuan": 68998.6073262503,
+            "daily_cvar90_cost_yuan": 69247.67587318677,
+            "mean_solve_ms_per_day": 387.3578249993746,
+            "p99_solve_ms_per_day": 878.344090000428,
+            "projected_334d_runtime_sec": 129.3775135497911,
+            "min_soc_observed_kwh": 1200.0,
+            "max_soc_observed_kwh": 10800.0,
+            "worst3_days_detail": [
+              {
+                "date": "2025-01-08",
+                "actual_total_cost_yuan": 70468.42,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-13",
+                "actual_total_cost_yuan": 68282.74,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-09",
+                "actual_total_cost_yuan": 68244.66,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              }
+            ],
+            "oracle_regret_pct": 12.425449713139045
+          }
+        },
+        "recommended_winner": "A"
+      },
+      "P3": {
+        "start_soc_jan8_kwh": 3706.9361069619054,
+        "oracle": {
+          "oracle_total_cost_yuan": 1163840.4725124345,
+          "oracle_total_purchase_kwh": 1894833.3189952427,
+          "oracle_end_soc_kwh": 5537.078757865716
+        },
+        "routes": {
+          "A": {
+            "n_eval_days": 24,
+            "start_soc_jan8_kwh": 3706.9361069619054,
+            "end_soc_jan31_kwh": 5421.363989026555,
+            "total_plan_cost_yuan": 1218888.0031202754,
+            "total_sched_adj_cost_yuan": 1223321.770020872,
+            "total_adj_friction_yuan": 19652.60315201731,
+            "total_emg_cost_yuan": 9474.74944012189,
+            "actual_total_cost_yuan": 1232796.5194609938,
+            "soc_adjusted_total_cost_yuan": 1231978.0515900962,
+            "total_plan_kwh": 1962780.782903119,
+            "total_final_sched_kwh": 1935600.0320119255,
+            "total_adj_up_kwh": 14626.707323940456,
+            "total_adj_dn_kwh": 41807.458215133556,
+            "total_emg_kwh": 1787.7575317236601,
+            "total_curt_kwh": 46216.97412199555,
+            "emg_trigger_days": 11,
+            "emg_trigger_slots": 37,
+            "worst3_days_mean_cost_yuan": 63383.10958312991,
+            "daily_cvar90_cost_yuan": 63521.6953923566,
+            "mean_solve_ms_per_day": 38.26713333288959,
+            "p99_solve_ms_per_day": 40.877159997980925,
+            "projected_334d_runtime_sec": 12.781222533185124,
+            "min_soc_observed_kwh": 1200.0,
+            "max_soc_observed_kwh": 10800.0,
+            "worst3_days_detail": [
+              {
+                "date": "2025-01-08",
+                "actual_total_cost_yuan": 63816.72,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-09",
+                "actual_total_cost_yuan": 63416.5,
+                "emg_kwh": 11.27,
+                "emg_cost_yuan": 65.44
+              },
+              {
+                "date": "2025-01-19",
+                "actual_total_cost_yuan": 62916.1,
+                "emg_kwh": 486.04,
+                "emg_cost_yuan": 2634.18
+              }
+            ],
+            "oracle_regret_pct": 5.924871026327247
+          },
+          "B": {
+            "n_eval_days": 24,
+            "start_soc_jan8_kwh": 3706.9361069619054,
+            "end_soc_jan31_kwh": 5537.078757865716,
+            "total_plan_cost_yuan": 1312579.4479315288,
+            "total_sched_adj_cost_yuan": 1306474.00828237,
+            "total_adj_friction_yuan": 19484.5121851522,
+            "total_emg_cost_yuan": 1589.0406278151354,
+            "actual_total_cost_yuan": 1308063.0489101852,
+            "soc_adjusted_total_cost_yuan": 1307189.3388086439,
+            "total_plan_kwh": 2038064.164919899,
+            "total_final_sched_kwh": 1988861.9509171734,
+            "total_adj_up_kwh": 9141.999632221516,
+            "total_adj_dn_kwh": 58344.213634947235,
+            "total_emg_kwh": 319.9695212292345,
+            "total_curt_kwh": 112640.20586018339,
+            "emg_trigger_days": 3,
+            "emg_trigger_slots": 6,
+            "worst3_days_mean_cost_yuan": 73501.83440020359,
+            "daily_cvar90_cost_yuan": 74901.35886668343,
+            "mean_solve_ms_per_day": 758.1565666653963,
+            "p99_solve_ms_per_day": 1455.361347996477,
+            "projected_334d_runtime_sec": 253.22429326624237,
+            "min_soc_observed_kwh": 1200.0,
+            "max_soc_observed_kwh": 10800.0,
+            "worst3_days_detail": [
+              {
+                "date": "2025-01-08",
+                "actual_total_cost_yuan": 76723.33,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-09",
+                "actual_total_cost_yuan": 75810.51,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-13",
+                "actual_total_cost_yuan": 67971.66,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              }
+            ],
+            "oracle_regret_pct": 12.391954035282088
+          },
+          "C": {
+            "n_eval_days": 24,
+            "start_soc_jan8_kwh": 3706.9361069619054,
+            "end_soc_jan31_kwh": 5595.091790774805,
+            "total_plan_cost_yuan": 1300304.7632815782,
+            "total_sched_adj_cost_yuan": 1289719.939401148,
+            "total_adj_friction_yuan": 13347.198857529682,
+            "total_emg_cost_yuan": 365.0054220652956,
+            "actual_total_cost_yuan": 1290084.944823213,
+            "soc_adjusted_total_cost_yuan": 1289183.5392997607,
+            "total_plan_kwh": 2022186.550044728,
+            "total_final_sched_kwh": 1976962.4112400822,
+            "total_adj_up_kwh": 2035.4684656309578,
+            "total_adj_dn_kwh": 47259.60727027656,
+            "total_emg_kwh": 61.27233995555616,
+            "total_curt_kwh": 99720.4326312159,
+            "emg_trigger_days": 3,
+            "emg_trigger_slots": 4,
+            "worst3_days_mean_cost_yuan": 69171.9578877017,
+            "daily_cvar90_cost_yuan": 69506.16936391272,
+            "mean_solve_ms_per_day": 717.6904250004554,
+            "p99_solve_ms_per_day": 1457.5204290006877,
+            "projected_334d_runtime_sec": 239.70860195015212,
+            "min_soc_observed_kwh": 1200.0,
+            "max_soc_observed_kwh": 10800.0,
+            "worst3_days_detail": [
+              {
+                "date": "2025-01-08",
+                "actual_total_cost_yuan": 71332.04,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-09",
+                "actual_total_cost_yuan": 68239.47,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-12",
+                "actual_total_cost_yuan": 67944.36,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              }
+            ],
+            "oracle_regret_pct": 10.847231668980275
+          }
+        },
+        "recommended_winner": "A"
+      },
+      "P4_2": {
+        "start_soc_jan8_kwh": 9211.725613892526,
+        "oracle": {
+          "oracle_total_cost_yuan": 1300830.8758090115,
+          "oracle_total_purchase_kwh": 1894113.263758163,
+          "oracle_end_soc_kwh": 8513.527262965134
+        },
+        "routes": {
+          "A": {
+            "n_eval_days": 24,
+            "start_soc_jan8_kwh": 9211.725613892526,
+            "end_soc_jan31_kwh": 8288.941914196093,
+            "total_plan_cost_yuan": 1430320.8429705969,
+            "total_sched_adj_cost_yuan": 1430320.8429705969,
+            "total_adj_friction_yuan": 0.0,
+            "total_emg_cost_yuan": 3700.3291563437506,
+            "actual_total_cost_yuan": 1434021.1721269407,
+            "soc_adjusted_total_cost_yuan": 1434464.5184288837,
+            "total_plan_kwh": 2025543.7842747078,
+            "total_final_sched_kwh": 2025543.7842747078,
+            "total_adj_up_kwh": 0.0,
+            "total_adj_dn_kwh": 0.0,
+            "total_emg_kwh": 536.0814867366169,
+            "total_curt_kwh": 145630.2092003367,
+            "emg_trigger_days": 4,
+            "emg_trigger_slots": 8,
+            "worst3_days_mean_cost_yuan": 76915.61520385469,
+            "daily_cvar90_cost_yuan": 77087.98746855874,
+            "mean_solve_ms_per_day": 10.026070833646372,
+            "p99_solve_ms_per_day": 10.622401000400714,
+            "projected_334d_runtime_sec": 3.3487076584378883,
+            "min_soc_observed_kwh": 1200.0,
+            "max_soc_observed_kwh": 10800.0,
+            "worst3_days_detail": [
+              {
+                "date": "2025-01-08",
+                "actual_total_cost_yuan": 77489.85,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-09",
+                "actual_total_cost_yuan": 76767.65,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-13",
+                "actual_total_cost_yuan": 76489.35,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              }
+            ],
+            "oracle_regret_pct": 10.23886339068448
+          },
+          "B": {
+            "n_eval_days": 24,
+            "start_soc_jan8_kwh": 9211.725613892526,
+            "end_soc_jan31_kwh": 8513.527262965134,
+            "total_plan_cost_yuan": 1481527.4611045236,
+            "total_sched_adj_cost_yuan": 1481527.4611045236,
+            "total_adj_friction_yuan": 0.0,
+            "total_emg_cost_yuan": 10468.49508053052,
+            "actual_total_cost_yuan": 1491995.956185054,
+            "soc_adjusted_total_cost_yuan": 1492331.4017038774,
+            "total_plan_kwh": 2030377.3437401229,
+            "total_final_sched_kwh": 2030377.3437401229,
+            "total_adj_up_kwh": 0.0,
+            "total_adj_dn_kwh": 0.0,
+            "total_emg_kwh": 1341.2674522299137,
+            "total_curt_kwh": 159029.38018251988,
+            "emg_trigger_days": 1,
+            "emg_trigger_slots": 6,
+            "worst3_days_mean_cost_yuan": 84030.45580297727,
+            "daily_cvar90_cost_yuan": 84738.62613444269,
+            "mean_solve_ms_per_day": 304.880491666457,
+            "p99_solve_ms_per_day": 696.2395830005335,
+            "projected_334d_runtime_sec": 101.83008421659663,
+            "min_soc_observed_kwh": 1200.0,
+            "max_soc_observed_kwh": 10800.0,
+            "worst3_days_detail": [
+              {
+                "date": "2025-01-08",
+                "actual_total_cost_yuan": 89380.57,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-13",
+                "actual_total_cost_yuan": 81481.0,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-14",
+                "actual_total_cost_yuan": 81229.8,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              }
+            ],
+            "oracle_regret_pct": 14.695613698218327
+          },
+          "C": {
+            "n_eval_days": 24,
+            "start_soc_jan8_kwh": 9211.725613892526,
+            "end_soc_jan31_kwh": 9325.551423166156,
+            "total_plan_cost_yuan": 1471332.152168284,
+            "total_sched_adj_cost_yuan": 1471332.152168284,
+            "total_adj_friction_yuan": 0.0,
+            "total_emg_cost_yuan": 9496.786115986792,
+            "actual_total_cost_yuan": 1480828.938284271,
+            "soc_adjusted_total_cost_yuan": 1480774.251306571,
+            "total_plan_kwh": 2028880.7228927764,
+            "total_final_sched_kwh": 2028880.7228927764,
+            "total_adj_up_kwh": 0.0,
+            "total_adj_dn_kwh": 0.0,
+            "total_emg_kwh": 1207.962481229278,
+            "total_curt_kwh": 155482.81611493483,
+            "emg_trigger_days": 2,
+            "emg_trigger_slots": 4,
+            "worst3_days_mean_cost_yuan": 83095.23766037081,
+            "daily_cvar90_cost_yuan": 83693.18050007356,
+            "mean_solve_ms_per_day": 374.95796666689785,
+            "p99_solve_ms_per_day": 831.4573669992023,
+            "projected_334d_runtime_sec": 125.23596086674387,
+            "min_soc_observed_kwh": 1200.0,
+            "max_soc_observed_kwh": 10800.0,
+            "worst3_days_detail": [
+              {
+                "date": "2025-01-08",
+                "actual_total_cost_yuan": 86828.02,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-13",
+                "actual_total_cost_yuan": 81555.07,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-14",
+                "actual_total_cost_yuan": 80902.61,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              }
+            ],
+            "oracle_regret_pct": 13.837160988611622
+          }
+        },
+        "recommended_winner": "A"
+      },
+      "P4_3": {
+        "start_soc_jan8_kwh": 9159.854530696559,
+        "oracle": {
+          "oracle_total_cost_yuan": 1301655.031451019,
+          "oracle_total_purchase_kwh": 1896559.3027779222,
+          "oracle_end_soc_kwh": 10663.091297552559
+        },
+        "routes": {
+          "A": {
+            "n_eval_days": 24,
+            "start_soc_jan8_kwh": 9159.854530696559,
+            "end_soc_jan31_kwh": 7698.472399078974,
+            "total_plan_cost_yuan": 1371300.792854158,
+            "total_sched_adj_cost_yuan": 1370592.442230563,
+            "total_adj_friction_yuan": 23064.41880609191,
+            "total_emg_cost_yuan": 10736.142670409132,
+            "actual_total_cost_yuan": 1381328.5849009724,
+            "soc_adjusted_total_cost_yuan": 1382030.6978273185,
+            "total_plan_kwh": 1969225.6008408254,
+            "total_final_sched_kwh": 1933135.5470684834,
+            "total_adj_up_kwh": 11030.831865558323,
+            "total_adj_dn_kwh": 47120.88563789986,
+            "total_emg_kwh": 1536.43221090689,
+            "total_curt_kwh": 47824.78431813122,
+            "emg_trigger_days": 11,
+            "emg_trigger_slots": 33,
+            "worst3_days_mean_cost_yuan": 73861.67756216075,
+            "daily_cvar90_cost_yuan": 73924.03059006523,
+            "mean_solve_ms_per_day": 39.32768333273392,
+            "p99_solve_ms_per_day": 43.95331400068244,
+            "projected_334d_runtime_sec": 13.135446233133129,
+            "min_soc_observed_kwh": 1200.0,
+            "max_soc_observed_kwh": 10800.0,
+            "worst3_days_detail": [
+              {
+                "date": "2025-01-08",
+                "actual_total_cost_yuan": 74080.76,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-09",
+                "actual_total_cost_yuan": 73825.38,
+                "emg_kwh": 11.27,
+                "emg_cost_yuan": 83.47
+              },
+              {
+                "date": "2025-01-12",
+                "actual_total_cost_yuan": 73678.89,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              }
+            ],
+            "oracle_regret_pct": 6.120942302288603
+          },
+          "B": {
+            "n_eval_days": 24,
+            "start_soc_jan8_kwh": 9159.854530696559,
+            "end_soc_jan31_kwh": 10800.0,
+            "total_plan_cost_yuan": 1497198.0136054405,
+            "total_sched_adj_cost_yuan": 1478511.125363031,
+            "total_adj_friction_yuan": 30057.997753323572,
+            "total_emg_cost_yuan": 30.334995429266844,
+            "actual_total_cost_yuan": 1478541.46035846,
+            "soc_adjusted_total_cost_yuan": 1477753.4615796525,
+            "total_plan_kwh": 2060089.964570943,
+            "total_final_sched_kwh": 1994690.5711126663,
+            "total_adj_up_kwh": 6214.617313507406,
+            "total_adj_dn_kwh": 71614.01077178423,
+            "total_emg_kwh": 4.194059664693214,
+            "total_curt_kwh": 116916.33779758503,
+            "emg_trigger_days": 2,
+            "emg_trigger_slots": 2,
+            "worst3_days_mean_cost_yuan": 86617.19106708803,
+            "daily_cvar90_cost_yuan": 88161.71506984139,
+            "mean_solve_ms_per_day": 783.6808291667694,
+            "p99_solve_ms_per_day": 1724.0885289971993,
+            "projected_334d_runtime_sec": 261.749396941701,
+            "min_soc_observed_kwh": 1561.2465870092462,
+            "max_soc_observed_kwh": 10800.0,
+            "worst3_days_detail": [
+              {
+                "date": "2025-01-09",
+                "actual_total_cost_yuan": 90652.44,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-08",
+                "actual_total_cost_yuan": 88560.87,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-13",
+                "actual_total_cost_yuan": 80638.27,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              }
+            ],
+            "oracle_regret_pct": 13.589347763689505
+          },
+          "C": {
+            "n_eval_days": 24,
+            "start_soc_jan8_kwh": 9159.854530696559,
+            "end_soc_jan31_kwh": 10663.091297552559,
+            "total_plan_cost_yuan": 1478455.8835432422,
+            "total_sched_adj_cost_yuan": 1462644.1019994156,
+            "total_adj_friction_yuan": 18478.370418349015,
+            "total_emg_cost_yuan": 36.2002263601038,
+            "actual_total_cost_yuan": 1462680.3022257756,
+            "soc_adjusted_total_cost_yuan": 1461958.080472455,
+            "total_plan_kwh": 2031123.894688572,
+            "total_final_sched_kwh": 1979388.133308743,
+            "total_adj_up_kwh": 1788.8539837154417,
+            "total_adj_dn_kwh": 53524.615363544515,
+            "total_emg_kwh": 5.049550336184097,
+            "total_curt_kwh": 101638.43269209578,
+            "emg_trigger_days": 1,
+            "emg_trigger_slots": 1,
+            "worst3_days_mean_cost_yuan": 83050.96891419079,
+            "daily_cvar90_cost_yuan": 83538.59273733056,
+            "mean_solve_ms_per_day": 726.7736291673828,
+            "p99_solve_ms_per_day": 1670.1906910028265,
+            "projected_334d_runtime_sec": 242.74239214190584,
+            "min_soc_observed_kwh": 1411.6247522523192,
+            "max_soc_observed_kwh": 10800.0,
+            "worst3_days_detail": [
+              {
+                "date": "2025-01-08",
+                "actual_total_cost_yuan": 86433.63,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-09",
+                "actual_total_cost_yuan": 81561.39,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              },
+              {
+                "date": "2025-01-13",
+                "actual_total_cost_yuan": 81157.89,
+                "emg_kwh": 0.0,
+                "emg_cost_yuan": 0.0
+              }
+            ],
+            "oracle_regret_pct": 12.370809998349083
+          }
+        },
+        "recommended_winner": "A"
+      }
+    },
+    "archived_p3_epoch_ablation": {
+      "base_route": "A",
+      "configs": {
+        "M0_00h_only": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3706.9361069619054,
+          "end_soc_jan31_kwh": 6029.565710687967,
+          "total_plan_cost_yuan": 1258170.466561603,
+          "total_sched_adj_cost_yuan": 1258170.466561603,
+          "total_adj_friction_yuan": 0.0,
+          "total_emg_cost_yuan": 5594.605283196698,
+          "actual_total_cost_yuan": 1263765.0718448,
+          "soc_adjusted_total_cost_yuan": 1262656.2484719811,
+          "total_plan_kwh": 2002370.1948685087,
+          "total_final_sched_kwh": 2002370.1948685087,
+          "total_adj_up_kwh": 0.0,
+          "total_adj_dn_kwh": 0.0,
+          "total_emg_kwh": 824.6538741824279,
+          "total_curt_kwh": 116776.18754051466,
+          "emg_trigger_days": 4,
+          "emg_trigger_slots": 8,
+          "worst3_days_mean_cost_yuan": 65429.093319744024,
+          "daily_cvar90_cost_yuan": 65820.60542372036,
+          "mean_solve_ms_per_day": 10.804654166349792,
+          "p99_solve_ms_per_day": 12.152048002353695,
+          "projected_334d_runtime_sec": 3.6087544915608305,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 67508.04,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 64770.27,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-13",
+              "actual_total_cost_yuan": 64008.98,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "hours_label": "{00:00}"
+        },
+        "M1_00_06h": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3706.9361069619054,
+          "end_soc_jan31_kwh": 5662.271291378662,
+          "total_plan_cost_yuan": 1218598.6104555724,
+          "total_sched_adj_cost_yuan": 1222843.9405956315,
+          "total_adj_friction_yuan": 10535.79140821872,
+          "total_emg_cost_yuan": 49763.94042877066,
+          "actual_total_cost_yuan": 1272607.881024402,
+          "soc_adjusted_total_cost_yuan": 1271674.4040073615,
+          "total_plan_kwh": 1962102.43367149,
+          "total_final_sched_kwh": 1955650.884250662,
+          "total_adj_up_kwh": 11428.201607183897,
+          "total_adj_dn_kwh": 17879.75102801172,
+          "total_emg_kwh": 7696.031805158378,
+          "total_curt_kwh": 72779.04481719858,
+          "emg_trigger_days": 12,
+          "emg_trigger_slots": 50,
+          "worst3_days_mean_cost_yuan": 70758.16716457762,
+          "daily_cvar90_cost_yuan": 71573.06918271018,
+          "mean_solve_ms_per_day": 21.73104166710497,
+          "p99_solve_ms_per_day": 23.469162001274526,
+          "projected_334d_runtime_sec": 7.25816791681306,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-19",
+              "actual_total_cost_yuan": 73994.66,
+              "emg_kwh": 2621.19,
+              "emg_cost_yuan": 17052.68
+            },
+            {
+              "date": "2025-01-26",
+              "actual_total_cost_yuan": 69614.89,
+              "emg_kwh": 2003.51,
+              "emg_cost_yuan": 12995.87
+            },
+            {
+              "date": "2025-01-23",
+              "actual_total_cost_yuan": 68664.95,
+              "emg_kwh": 1319.22,
+              "emg_cost_yuan": 9006.03
+            }
+          ],
+          "hours_label": "{00:00, 06:00}"
+        },
+        "M2_00_12h": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3706.9361069619054,
+          "end_soc_jan31_kwh": 5584.988751825233,
+          "total_plan_cost_yuan": 1218829.3398761132,
+          "total_sched_adj_cost_yuan": 1215574.808519873,
+          "total_adj_friction_yuan": 12767.693693300895,
+          "total_emg_cost_yuan": 31451.346854587187,
+          "actual_total_cost_yuan": 1247026.1553744606,
+          "soc_adjusted_total_cost_yuan": 1246129.573041803,
+          "total_plan_kwh": 1962640.24624866,
+          "total_final_sched_kwh": 1934555.6299834056,
+          "total_adj_up_kwh": 6513.244183657668,
+          "total_adj_dn_kwh": 34597.86044891171,
+          "total_emg_kwh": 5152.344094181202,
+          "total_curt_kwh": 49309.025239872404,
+          "emg_trigger_days": 13,
+          "emg_trigger_slots": 46,
+          "worst3_days_mean_cost_yuan": 64492.65052194108,
+          "daily_cvar90_cost_yuan": 64617.376902206546,
+          "mean_solve_ms_per_day": 20.291687500654614,
+          "p99_solve_ms_per_day": 22.873466001656197,
+          "projected_334d_runtime_sec": 6.777423625218641,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-19",
+              "actual_total_cost_yuan": 65256.54,
+              "emg_kwh": 974.42,
+              "emg_cost_yuan": 5959.29
+            },
+            {
+              "date": "2025-01-15",
+              "actual_total_cost_yuan": 64209.94,
+              "emg_kwh": 413.93,
+              "emg_cost_yuan": 2868.73
+            },
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 64011.47,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "hours_label": "{00:00, 12:00}"
+        },
+        "M3_00_18h": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3706.9361069619054,
+          "end_soc_jan31_kwh": 5421.363989026555,
+          "total_plan_cost_yuan": 1218938.6272775063,
+          "total_sched_adj_cost_yuan": 1231109.5944681026,
+          "total_adj_friction_yuan": 6269.643118771931,
+          "total_emg_cost_yuan": 12599.039626506174,
+          "actual_total_cost_yuan": 1243708.6340946087,
+          "soc_adjusted_total_cost_yuan": 1242890.166223711,
+          "total_plan_kwh": 1962898.6837214697,
+          "total_final_sched_kwh": 1967241.6367989562,
+          "total_adj_up_kwh": 7087.159926229789,
+          "total_adj_dn_kwh": 2744.206848742883,
+          "total_emg_kwh": 2425.091441974824,
+          "total_curt_kwh": 79990.56816275687,
+          "emg_trigger_days": 11,
+          "emg_trigger_slots": 39,
+          "worst3_days_mean_cost_yuan": 64292.06795688603,
+          "daily_cvar90_cost_yuan": 64533.654667972805,
+          "mean_solve_ms_per_day": 18.0401916665384,
+          "p99_solve_ms_per_day": 19.294032997531758,
+          "projected_334d_runtime_sec": 6.025424016623826,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 65283.42,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-19",
+              "actual_total_cost_yuan": 64098.88,
+              "emg_kwh": 497.94,
+              "emg_cost_yuan": 2717.24
+            },
+            {
+              "date": "2025-01-23",
+              "actual_total_cost_yuan": 63493.89,
+              "emg_kwh": 289.17,
+              "emg_cost_yuan": 1394.89
+            }
+          ],
+          "hours_label": "{00:00, 18:00}"
+        },
+        "M4_00_06_12h": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3706.9361069619054,
+          "end_soc_jan31_kwh": 5584.988751825233,
+          "total_plan_cost_yuan": 1218812.7239636239,
+          "total_sched_adj_cost_yuan": 1216875.9229702484,
+          "total_adj_friction_yuan": 16667.217375267195,
+          "total_emg_cost_yuan": 29270.190281287807,
+          "actual_total_cost_yuan": 1246146.1132515364,
+          "soc_adjusted_total_cost_yuan": 1245249.5309188787,
+          "total_plan_kwh": 1962601.6102461196,
+          "total_final_sched_kwh": 1932815.6488847598,
+          "total_adj_up_kwh": 10929.483338208058,
+          "total_adj_dn_kwh": 40715.444699568216,
+          "total_emg_kwh": 4648.3724096122005,
+          "total_curt_kwh": 46191.857774258104,
+          "emg_trigger_days": 13,
+          "emg_trigger_slots": 43,
+          "worst3_days_mean_cost_yuan": 64594.758749196284,
+          "daily_cvar90_cost_yuan": 64679.421646966155,
+          "mean_solve_ms_per_day": 30.774316665883816,
+          "p99_solve_ms_per_day": 33.282759996254754,
+          "projected_334d_runtime_sec": 10.278621766405195,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-19",
+              "actual_total_cost_yuan": 65247.35,
+              "emg_kwh": 974.42,
+              "emg_cost_yuan": 5959.29
+            },
+            {
+              "date": "2025-01-12",
+              "actual_total_cost_yuan": 64276.13,
+              "emg_kwh": 379.43,
+              "emg_cost_yuan": 2592.05
+            },
+            {
+              "date": "2025-01-15",
+              "actual_total_cost_yuan": 64260.79,
+              "emg_kwh": 412.62,
+              "emg_cost_yuan": 2859.59
+            }
+          ],
+          "hours_label": "{00:00, 06:00, 12:00}"
+        },
+        "M5_00_06_18h": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3706.9361069619054,
+          "end_soc_jan31_kwh": 5421.363989026555,
+          "total_plan_cost_yuan": 1218948.7664393724,
+          "total_sched_adj_cost_yuan": 1234751.187161931,
+          "total_adj_friction_yuan": 15468.549079746812,
+          "total_emg_cost_yuan": 9774.743561070905,
+          "actual_total_cost_yuan": 1244525.9307230022,
+          "soc_adjusted_total_cost_yuan": 1243707.4628521046,
+          "total_plan_kwh": 1962922.301615404,
+          "total_final_sched_kwh": 1961498.2017309659,
+          "total_adj_up_kwh": 17764.5729851832,
+          "total_adj_dn_kwh": 19188.672869621016,
+          "total_emg_kwh": 1830.998627183741,
+          "total_curt_kwh": 72779.70931581235,
+          "emg_trigger_days": 12,
+          "emg_trigger_slots": 39,
+          "worst3_days_mean_cost_yuan": 63620.77520247168,
+          "daily_cvar90_cost_yuan": 63801.25281154561,
+          "mean_solve_ms_per_day": 29.057670833177934,
+          "p99_solve_ms_per_day": 31.875764998985687,
+          "projected_334d_runtime_sec": 9.70526205828143,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 63988.29,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-19",
+              "actual_total_cost_yuan": 63956.21,
+              "emg_kwh": 493.56,
+              "emg_cost_yuan": 2686.67
+            },
+            {
+              "date": "2025-01-12",
+              "actual_total_cost_yuan": 62917.83,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            }
+          ],
+          "hours_label": "{00:00, 06:00, 18:00}"
+        },
+        "M6_00_12_18h": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3706.9361069619054,
+          "end_soc_jan31_kwh": 5421.363989026555,
+          "total_plan_cost_yuan": 1218888.0031202754,
+          "total_sched_adj_cost_yuan": 1221841.6157269944,
+          "total_adj_friction_yuan": 15697.306011217997,
+          "total_emg_cost_yuan": 12467.827278595994,
+          "actual_total_cost_yuan": 1234309.4430055902,
+          "soc_adjusted_total_cost_yuan": 1233490.9751346926,
+          "total_plan_kwh": 1962780.782903119,
+          "total_final_sched_kwh": 1937218.3565049707,
+          "total_adj_up_kwh": 10125.54691983954,
+          "total_adj_dn_kwh": 35687.973317987715,
+          "total_emg_kwh": 2406.0449814113654,
+          "total_curt_kwh": 49334.141587609854,
+          "emg_trigger_days": 11,
+          "emg_trigger_slots": 38,
+          "worst3_days_mean_cost_yuan": 63454.10680027589,
+          "daily_cvar90_cost_yuan": 63588.173794436916,
+          "mean_solve_ms_per_day": 27.20069583407773,
+          "p99_solve_ms_per_day": 29.61013099855336,
+          "projected_334d_runtime_sec": 9.085032408581963,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 64017.12,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 63419.9,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-19",
+              "actual_total_cost_yuan": 62925.29,
+              "emg_kwh": 486.04,
+              "emg_cost_yuan": 2634.18
+            }
+          ],
+          "hours_label": "{00:00, 12:00, 18:00}"
+        },
+        "M7_all_00_06_12_18h": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3706.9361069619054,
+          "end_soc_jan31_kwh": 5421.363989026555,
+          "total_plan_cost_yuan": 1218888.0031202754,
+          "total_sched_adj_cost_yuan": 1223321.770020872,
+          "total_adj_friction_yuan": 19652.60315201731,
+          "total_emg_cost_yuan": 9474.74944012189,
+          "actual_total_cost_yuan": 1232796.5194609938,
+          "soc_adjusted_total_cost_yuan": 1231978.0515900962,
+          "total_plan_kwh": 1962780.782903119,
+          "total_final_sched_kwh": 1935600.0320119255,
+          "total_adj_up_kwh": 14626.707323940456,
+          "total_adj_dn_kwh": 41807.458215133556,
+          "total_emg_kwh": 1787.7575317236601,
+          "total_curt_kwh": 46216.97412199555,
+          "emg_trigger_days": 11,
+          "emg_trigger_slots": 37,
+          "worst3_days_mean_cost_yuan": 63383.10958312991,
+          "daily_cvar90_cost_yuan": 63521.6953923566,
+          "mean_solve_ms_per_day": 38.457079166770804,
+          "p99_solve_ms_per_day": 41.376856996175775,
+          "projected_334d_runtime_sec": 12.844664441701449,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 63816.72,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 63416.5,
+              "emg_kwh": 11.27,
+              "emg_cost_yuan": 65.44
+            },
+            {
+              "date": "2025-01-19",
+              "actual_total_cost_yuan": 62916.1,
+              "emg_kwh": 486.04,
+              "emg_cost_yuan": 2634.18
+            }
+          ],
+          "hours_label": "{00:00, 06:00, 12:00, 18:00}"
+        },
+        "M7_PVOnly_no18h_load_fb": {
+          "n_eval_days": 24,
+          "start_soc_jan8_kwh": 3706.9361069619054,
+          "end_soc_jan31_kwh": 5628.775850549522,
+          "total_plan_cost_yuan": 1218492.615889654,
+          "total_sched_adj_cost_yuan": 1222277.6883122243,
+          "total_adj_friction_yuan": 18401.28155774425,
+          "total_emg_cost_yuan": 11878.696618214943,
+          "actual_total_cost_yuan": 1234156.3849304393,
+          "soc_adjusted_total_cost_yuan": 1233238.8986368505,
+          "total_plan_kwh": 1961856.6073481832,
+          "total_final_sched_kwh": 1935215.0141753762,
+          "total_adj_up_kwh": 13854.007628348745,
+          "total_adj_dn_kwh": 40495.600801156,
+          "total_emg_kwh": 2152.9980225622635,
+          "total_curt_kwh": 46191.12795500857,
+          "emg_trigger_days": 13,
+          "emg_trigger_slots": 43,
+          "worst3_days_mean_cost_yuan": 63520.89502041975,
+          "daily_cvar90_cost_yuan": 63644.789281861886,
+          "mean_solve_ms_per_day": 38.62964583307379,
+          "p99_solve_ms_per_day": 41.60250099881523,
+          "projected_334d_runtime_sec": 12.902301708246645,
+          "min_soc_observed_kwh": 1200.0,
+          "max_soc_observed_kwh": 10800.0,
+          "worst3_days_detail": [
+            {
+              "date": "2025-01-08",
+              "actual_total_cost_yuan": 63817.3,
+              "emg_kwh": 0.0,
+              "emg_cost_yuan": 0.0
+            },
+            {
+              "date": "2025-01-09",
+              "actual_total_cost_yuan": 63408.44,
+              "emg_kwh": 11.27,
+              "emg_cost_yuan": 65.44
+            },
+            {
+              "date": "2025-01-19",
+              "actual_total_cost_yuan": 63336.94,
+              "emg_kwh": 589.67,
+              "emg_cost_yuan": 3321.69
+            }
+          ],
+          "hours_label": "{00,06,12,18} (18h仅更新光伏无负荷修正)"
+        }
+      },
+      "key_takeaway": "在 1 月验证集 24 天内，相比不作日内调整的 M0（1,263,765.07 元）：仅引入 06:00 预报（M1=1,272,607.88 元）相对 M0 净差为 -8,842.81 元；同时引入 06:00 与 12:00 白昼双预报（M4=1,246,146.11 元）相对 M0 净收益为 +17,618.96 元（+1.39%）；在此基础上继续引入 18:00 预报（M7=1,232,796.52 元）相对 M4 的边际净收益为 +13,349.59 元，全周期相对 M0 净收益 +30,968.55 元（+2.45%）。"
+    }
+  }
+}
