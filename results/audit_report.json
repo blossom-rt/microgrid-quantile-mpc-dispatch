@@ -1,0 +1,129 @@
+{
+  "target_dir": "D:\\桌面\\Folder\\Computer Science\\optimazation\\2026_CUMCM_C_Problem\\results",
+  "total_checks_passed": 47096,
+  "total_errors": 0,
+  "total_warnings": 0,
+  "workbooks": {
+    "result1.xlsx": {
+      "status": "PASS",
+      "checks_passed": 500,
+      "errors": [],
+      "warnings": [],
+      "stats": {
+        "E_0_kwh": 8550.0,
+        "E_24_kwh": 8550.0,
+        "total_purchase_kwh": 59482.699,
+        "total_cost_yuan": 35118.5986,
+        "max_block_diff_kwh": 1.3642420526593924e-12,
+        "max_power_kw": 5000.0,
+        "min_soc_kwh": 1200.0,
+        "max_soc_kwh": 10800.0,
+        "curtailment_kwh": 3.9683811792201595e-12
+      }
+    },
+    "result2.xlsx": {
+      "status": "PASS",
+      "checks_passed": 10860,
+      "errors": [],
+      "warnings": [],
+      "stats": {
+        "n_days": 334,
+        "plan_purchase_kwh": 20637655.18,
+        "exec_purchase_kwh": 20637655.18,
+        "emergency_kwh": 307356.04,
+        "emergency_events": 438,
+        "emergency_days": 192,
+        "plan_cost_yuan": 12668789.52,
+        "adj_sheet_cost_yuan": 12668789.52,
+        "emergency_cost_yuan": 1902265.53,
+        "actual_total_cost_yuan": 14571055.06,
+        "max_interday_soc_diff_kwh": 0.0,
+        "max_e24_replay_diff_kwh": 4.547473508864641e-12,
+        "max_block_replay_diff_kwh": 7.275957614183426e-12,
+        "max_power_kw": 5000.0,
+        "min_soc_kwh": 1200.0,
+        "max_soc_kwh": 10800.0,
+        "max_emg_event_diff_kwh": 6.59383658785373e-12,
+        "max_metrics_diff": 3.725290298461914e-09
+      }
+    },
+    "result3.xlsx": {
+      "status": "PASS",
+      "checks_passed": 11934,
+      "errors": [],
+      "warnings": [],
+      "stats": {
+        "n_days": 334,
+        "plan_purchase_kwh": 20328670.05,
+        "exec_purchase_kwh": 20545159.54,
+        "emergency_kwh": 110477.82,
+        "emergency_events": 526,
+        "emergency_days": 221,
+        "plan_cost_yuan": 12368805.09,
+        "adj_sheet_cost_yuan": 12942754.9,
+        "emergency_cost_yuan": 604176.87,
+        "actual_total_cost_yuan": 13546931.77,
+        "max_interday_soc_diff_kwh": 0.0,
+        "max_e24_replay_diff_kwh": 7.275957614183426e-12,
+        "max_block_replay_diff_kwh": 7.275957614183426e-12,
+        "max_power_kw": 5000.0,
+        "min_soc_kwh": 1200.0,
+        "max_soc_kwh": 10800.0,
+        "max_emg_event_diff_kwh": 5.229594535194337e-12,
+        "max_metrics_diff": 2.3283064365386963e-10
+      }
+    },
+    "result4-2.xlsx": {
+      "status": "PASS",
+      "checks_passed": 11253,
+      "errors": [],
+      "warnings": [],
+      "stats": {
+        "n_days": 334,
+        "plan_purchase_kwh": 20681504.9,
+        "exec_purchase_kwh": 20681504.9,
+        "emergency_kwh": 305016.21,
+        "emergency_events": 488,
+        "emergency_days": 187,
+        "plan_cost_yuan": 13285283.85,
+        "adj_sheet_cost_yuan": 13285283.85,
+        "emergency_cost_yuan": 1949712.57,
+        "actual_total_cost_yuan": 15234996.42,
+        "max_interday_soc_diff_kwh": 0.0,
+        "max_e24_replay_diff_kwh": 5.4569682106375694e-12,
+        "max_block_replay_diff_kwh": 5.4569682106375694e-12,
+        "max_power_kw": 5000.0,
+        "min_soc_kwh": 1200.0,
+        "max_soc_kwh": 10800.0,
+        "max_emg_event_diff_kwh": 4.902744876744691e-12,
+        "max_metrics_diff": 6.984919309616089e-10
+      }
+    },
+    "result4-3.xlsx": {
+      "status": "PASS",
+      "checks_passed": 12549,
+      "errors": [],
+      "warnings": [],
+      "stats": {
+        "n_days": 334,
+        "plan_purchase_kwh": 20328005.03,
+        "exec_purchase_kwh": 20527687.96,
+        "emergency_kwh": 132847.44,
+        "emergency_events": 602,
+        "emergency_days": 228,
+        "plan_cost_yuan": 12943443.09,
+        "adj_sheet_cost_yuan": 13572346.1,
+        "emergency_cost_yuan": 729105.58,
+        "actual_total_cost_yuan": 14301451.68,
+        "max_interday_soc_diff_kwh": 0.0,
+        "max_e24_replay_diff_kwh": 5.4569682106375694e-12,
+        "max_block_replay_diff_kwh": 5.9117155615240335e-12,
+        "max_power_kw": 5000.0,
+        "min_soc_kwh": 1200.0,
+        "max_soc_kwh": 10800.0,
+        "max_emg_event_diff_kwh": 4.945377440890297e-12,
+        "max_metrics_diff": 7.450580596923828e-09
+      }
+    }
+  }
+}
