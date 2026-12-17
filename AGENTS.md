@@ -42,3 +42,16 @@
   1. 仅调整扩展图样式或标签时，运行 `"D:\Anoconda3\envs\cumcm2026\python.exe" src/optimization_extensions.py --from-json` 从缓存 JSON 重绘，避免无谓重算或篡改数值；
   2. 新增或删改图件后须同步更新 `paper/main.tex` 附录 B 图表计数，使用 `latexmk -xelatex -interaction=nonstopmode -cd paper/main.tex` 编译并抽检修改页 PDF 图像确认无标签重叠与 `Overfull`；
   3. 每次更新论文或绘图脚本后，必须同步更新 `submission/paper.pdf` 及 `submission/code/` 下的对应 `.tex`、`.py` 与 `paper/figures/` 图件并校验一致。
+
+## 7. Windows 沙箱与终端执行排错经验
+- **沙箱边界与最小权限重试**：
+  1. 工作区外的本地工具链（TeX Live `texmf.cnf` 与 Conda 解释器 `"D:\Anoconda3\envs\cumcm2026\python.exe"`）在标准沙箱下会因路径隔离触发 `Permission denied` / `Access is denied`；应按规范先沙箱尝试，遇阻后仅对该单条外部工具命令切至非沙箱重试并保持任务摘要一致，切勿将普通文件/哈希/`git` 操作捆绑提权；
+  2. 工作区内的只读 `git`、`Copy-Item`、`Get-FileHash` 等命令均可在标准沙箱运行；沙箱内 PowerShell 提示无法加载 `profile.ps1`（`UnauthorizedAccessException`）属无害警告，不影响命令执行结果。
+- **PowerShell 5.1 语法、编码与引号避坑**：
+  1. 严禁使用 `&&` 或 `||` 拼接命令，须用 `;` 分隔或分行书写；
+  2. 使用 `Select-String` / `Get-Content` 检索或读取含中文的 UTF-8 文件（`.tex`、`README.md`）时必须显式指定 `-Encoding UTF8`，避免默认系统编码导致漏检；
+  3. 避免在 PowerShell 中用 `python -c "..."` 传递含 f-string、嵌套引号或大括号的多行代码（极易被 Shell 拆词报错），应先写入临时 `.py` 文件再执行；
+  4. 编写路径正则过滤时，排除 `http` 须用负向前瞻 `(?!https?://)` 而非字符类 `[^http]`（后者会误杀 `paper/` 等含 `p/t/h` 的合法路径）。
+- **Windows 文件锁与增量重绘**：
+  1. 批量覆盖 `paper/figures/*.pdf` 时，未被修改但遭系统索引/预览短暂锁定的文件可能触发 `OSError: [Errno 22] Invalid argument`；仅微调部分图表时，优先单独调用对应绘图函数（或扩展图使用 `--from-json`）增量重绘，避免无谓覆写未改动 PDF；
+  2. 修改绘图脚本前先核对顶部导入别名（如 `matplotlib.patches as mpatches`），避免因误用未定义别名（如 `patches`）导致 `NameError`。
