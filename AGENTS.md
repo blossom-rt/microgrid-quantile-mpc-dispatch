@@ -31,3 +31,14 @@
 - 本项目使用独立的 Conda 环境 `cumcm2026`，**禁止使用系统默认 Python 或 base 环境，禁止再创建 `.venv`**。
 - 解释器绝对路径：`"D:\Anoconda3\envs\cumcm2026\python.exe"`（若实际路径拼写有差异，以 `python -c "import sys; print(sys.executable)"` 实测为准）。
 - 所有运行脚本或安装依赖的终端命令，必须直接调用该解释器绝对路径（例如 `"D:\Anoconda3\envs\cumcm2026\python.exe" src/preprocess.py`），或使用 `conda run -n cumcm2026 --no-capture-output python <脚本>`。
+
+## 6. 论文排版、文献核验与轻量刷新规范
+- **时间表述与坐标轴风格**：全系统时间序列与图表默认采用标准当地时钟，自然日以 `0:00` 至 `24:00` 为界；论文正文、假设、图注及绘图脚本坐标轴中不得加入多余时区强调词（如“北京时间”“东八区”“UTC+8”“夏令时”）。
+- **参考文献与超链接规范**：
+  1. 参考文献须逐条核验真实存在性与准确出版年份、篇名及卷期页码，严禁在条目末尾附加非标准括号说明；
+  2. 英文期刊条目规范补充可点击的 `\href{https://doi.org/...}{DOI: ...}`，英文混排斜体变量优先使用 `\textit{n}-Person`、`\allowbreak` 与不换行空格 `~`（如 `Volume~II`），防止断行失衡；
+  3. 导言区使用学术蓝色超链接 `\hypersetup{colorlinks=true, linkcolor=blue!65!black, citecolor=blue!65!black, urlcolor=blue!70!black}`，且不得写入私有 GitHub 仓库链接。
+- **图表安全刷新与交付同步**：
+  1. 仅调整扩展图样式或标签时，运行 `"D:\Anoconda3\envs\cumcm2026\python.exe" src/optimization_extensions.py --from-json` 从缓存 JSON 重绘，避免无谓重算或篡改数值；
+  2. 新增或删改图件后须同步更新 `paper/main.tex` 附录 B 图表计数，使用 `latexmk -xelatex -interaction=nonstopmode -cd paper/main.tex` 编译并抽检修改页 PDF 图像确认无标签重叠与 `Overfull`；
+  3. 每次更新论文或绘图脚本后，必须同步更新 `submission/paper.pdf` 及 `submission/code/` 下的对应 `.tex`、`.py` 与 `paper/figures/` 图件并校验一致。
