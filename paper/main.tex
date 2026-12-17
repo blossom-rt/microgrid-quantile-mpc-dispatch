@@ -803,7 +803,7 @@ v2 在保持全部物理约束、因果信息边界与线性规划结构不变�
   \item \textbf{源荷价耦合广义报童理论、策略迭代与电池退化 Pareto 拐点（问题 4 与第四章）}：针对实时波动电价与净负荷异常的强正相关性，推导出广义报童临界分位数上移公式（命题~\ref{prop:p4_fractile_shift}），并通过电价均值-$\mathrm{CVaR}_{0.90}$ 对照证实因果耦合点预测架构的样本外占优性；评估期内问题 4-2 与问题 4-3 实际总费用分别为 $\PFourTwoTotalCost$ 元与 $\PFourThreeTotalCost$ 元，日内滚动调控净省 $\PFourIntradaySaveYuan$ 元（降幅 $\PFourIntradaySavePct\%$）。进一步地，由 v1 升级至 v2 晚峰前保底与价格感知蓄能策略在四情景合计净省 $\VTwoVsVOnePortfolioSaveYuan$ 元（紧急购电费下降 $\VTwoVsVOnePortfolioEmgCostDropPct\%$）；双目标 Pareto 前沿分析识别出 $c_{\mathrm{deg}} \in [0.08, 0.12]$ 元/kWh 工程黄金拐点，可在不推高纯购电费用的前提下有效削减无效电池吞吐（日均循环由 $\ExtParetoZeroCyc$ 次压降至 $\ExtParetoMidCyc$ 次）。
 \end{enumerate}
 
-展望未来工程应用，本文提出的纯连续稀疏凸 LP 与缩减时域 Quantile-MPC 框架兼具毫秒级实时求解能力、严苛的因果隔离可信度与灵活的约束扩展接口，可直接部署于工商业园区与社区级微网能量管理系统（EMS），为高比例分布式新能源并网下的日前投标与日内闭环调度提供高效决策引擎；结合精细化非线性电化学寿命模型与双向电力现货交易规则拓展后，该框架亦有望推广至虚拟电厂（VPP）聚合调控、多微网共享储能及光储充一体化微网的协同优化运行。
+展望未来工程应用，本文提出的纯连续稀疏凸 LP 与缩减时域 Quantile-MPC 框架兼具毫秒级实时求解能力、严苛的因果隔离可信度与灵活的约束扩展接口，可直接部署于工商业园区与社区级微网能量管理系统（EMS），为高比例分布式新能源并网下的日前投标与日内闭环调度提供高效决策引擎；结合精细化非线性电化学寿命模型与双向电力现货交易规则拓展后，该框架亦有望推广至虚拟电厂（VPP）聚合调控、多微网共享储能及光储充一体化微网的协同优化运行。完整代码与一键复现流程见附录~B。
 
 % ==============================================================================
 \clearpage
@@ -933,7 +933,9 @@ for d in range(0, 365):
 \clearpage
 \section{项目可复现代码模块与单源真相流水线说明}
 
-本项目全部计算、审计、制表与可视化代码均采用模块化组织，支持一键端到端无幻觉复现：
+本项目全部计算、审计、制表与可视化代码均采用模块化组织，支持一键端到端无幻觉复现。
+
+本项目全部源代码、实验结果与复现说明已归档至开源代码仓库：\href{https://github.com/blossom-rt/microgrid-quantile-mpc-dispatch}{\nolinkurl{https://github.com/blossom-rt/microgrid-quantile-mpc-dispatch}}。
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
   \item \nolinkurl{src/preprocess.py} 与 \nolinkurl{src/eda_stats.py}：原始附件只读解析、$144$ 步时间栅格对齐、附件 3 因果锚点分段线性插值及论文数据机制统计宏（\nolinkurl{paper/eda_metrics.tex}）导出；
   \item \nolinkurl{src/benchmark_jan.py} 与 \nolinkurl{src/microgrid_core.py}：因果特征与预测引擎、HiGHS 稀疏凸 LP 求解器、1 月三流派赛马及反事实零未来信息泄露验证、全年滚动执行与附件 5 标准模板导出器；
