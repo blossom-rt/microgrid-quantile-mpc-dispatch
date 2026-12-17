@@ -20,7 +20,8 @@
 \input{eda_metrics}
 \input{ext_metrics}
 
-% 课程结课论文元信息（PDF 元数据覆盖模板默认值）
+% 学术超链接样式与课程结课论文元信息（PDF 元数据覆盖模板默认值）
+\hypersetup{colorlinks=true, linkcolor=blue!65!black, citecolor=blue!65!black, urlcolor=blue!70!black}
 \AtBeginDocument{\hypersetup{pdfsubject={《最优化原理与方法》课程结课论文}}}
 \newtheorem{remark}{注}
 \crefformat{remark}{#2注~#1#3}
@@ -33,22 +34,81 @@
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
 
+% 课程论文页眉页脚样式：前置页 plain 无页眉，正文 mainbody 居中 0.4pt 细线小号页眉
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\zihao{-5}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\fancypagestyle{mainbody}{%
+  \fancyhf{}%
+  \fancyhead[C]{\zihao{-5}\songti\color{black!75} 《最优化原理与方法》课程结课论文}%
+  \fancyfoot[C]{\zihao{-5}\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\setlength{\cftsecnumwidth}{2.3em}
+
+% 摘要环境、关键词标签及定理/命题/证明西文正体定稿配置
+\makeatletter
+\renewcommand*{\mcm@cap@keywordsname}{关键词}
+\renewcommand\keywords[1]{%
+  \renewcommand{\mcm@tokens@keywords}{#1}%
+  \par\vspace{0.6em}%
+  {\noindent\heiti\bfseries \mcm@cap@keywordsname：}{\mcm@tokens@keywords}%
+}
+\renewenvironment{abstract}{%
+  \begingroup
+  \begin{center}%
+    {\heiti\zihao{3}\bfseries \abstractname}%
+  \end{center}%
+  \vspace{0.4em}%
+  \linespread{1.28}\selectfont
+  \setlength{\parindent}{2em}%
+  \setlength{\parskip}{0.2em}%
+}{%
+  \par\endgroup\clearpage
+}
+\def\@begintheorem#1#2{\trivlist
+  \item[\hskip \labelsep{\bfseries\heiti #1\ #2}]\normalfont\kaishu}
+\def\@opargbegintheorem#1#2#3{\trivlist
+  \item[\hskip \labelsep{\bfseries\heiti #1\ #2\ (#3)}]\normalfont\kaishu}
+\makeatother
+
 \title{非孤岛式微网分位数安全裕度规划与\\多时刻缩减时域滚动调控研究}
 
 \begin{document}
 
-\maketitle
-\thispagestyle{fancy}
-
+% ==================== 独立封面（第 1 页，无页码） ====================
+\hypersetup{pageanchor=false}
+\thispagestyle{empty}
 \begin{center}
-  \renewcommand{\arraystretch}{1.5}
-  \begin{tabular}{rl}
-    \textbf{课程名称：} & 《最优化原理与方法》课程结课论文 \\
-    \textbf{作者姓名：} & \underline{\hspace{5cm}}（请填写） \\
-    \textbf{学\hspace{2em}号：} & \underline{\hspace{5cm}}（请填写） \\
-  \end{tabular}
+  \vspace*{1.0cm}
+  {\heiti\zihao{2}\bfseries 《最优化原理与方法》课程结课论文\par}
+  \vspace{1.8cm}
+  {\heiti\zihao{-1}\bfseries\linespread{1.45}\selectfont
+    非孤岛式微网分位数安全裕度规划与\\
+    多时刻缩减时域滚动调控研究\par}
+  \vspace{3.0cm}
+  {\zihao{3}\songti
+    \renewcommand{\arraystretch}{2.05}
+    \begin{tabular}{rl}
+      \heiti\bfseries 班\hspace{2em}级： & \underline{\hspace{6.2cm}} \\
+      \heiti\bfseries 姓\hspace{2em}名： & \underline{\hspace{6.2cm}} \\
+      \heiti\bfseries 学\hspace{2em}号： & \underline{\hspace{6.2cm}} \\
+    \end{tabular}
+  \par}
+  \vfill
+  {\zihao{-3}\songti 2026年12月17日\par}
+  \vspace*{1.6cm}
 \end{center}
-\vspace{0.5em}
+\clearpage
+\hypersetup{pageanchor=true}
+
+% ==================== 独立摘要页（第 2 页，罗马页码 I） ====================
+\pagenumbering{Roman}
+\pagestyle{plain}
 
 \begin{abstract}
 非孤岛式微网的高比例光伏本地消纳与外网购电优化，本质上是在\textbf{双向损耗储能跨期耦合}、\textbf{单向购电边界}以及\textbf{非对称高额惩罚机制}下的多阶段随机最优控制问题。针对 2025 年全年 $10\text{ min}$ 高频运行数据（$\Delta t = 1/6\text{ h}$，每日 $144$ 步）与四类递进调控情景，本文构建了“因果特征预测—报童临界分位数理论—异方差动态分位数缩减时域模型预测控制（Shrinking-Horizon Quantile-MPC）”一体化数学建模与求解体系，严格遵循历史窗口因果边界（反事实未来扰动不变性最大偏差为 $\ZeroLeakageMaxDiff\text{ kWh}$）。
@@ -63,6 +123,15 @@
 
 \keywords{非孤岛式微网；KKT 对偶互补松弛；广义报童临界分位数；缩减时域模型预测控制（MPC）；仿射决策规则（LDR）；合作博弈 Shapley 值；双目标 Pareto 前沿}
 \end{abstract}
+
+% ==================== 独立目录页（第 3 页，罗马页码 II） ====================
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+
+% ==================== 正文开始（阿拉伯页码 1，启用页眉） ====================
+\pagenumbering{arabic}
+\pagestyle{mainbody}
 
 % ==============================================================================
 \section{问题重述与数据机制分析}
@@ -108,7 +177,7 @@
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{fig6_forecast_error_decay}
-  \caption{附件 3 多时刻光伏预报日内误差阶梯塌缩与残差尾部收敛特征（2025.2.1--12.31，334 天；横轴时刻均为北京时间 UTC+8）}
+  \caption{附件 3 多时刻光伏预报日内误差阶梯塌缩与残差尾部收敛特征（2025.2.1--12.31，334 天）}
   \label{fig:forecast_error_decay}
 \end{figure}
 
@@ -129,7 +198,7 @@
   \item \textbf{储能双向恒定效率与无自放电假设}：锂电池充放电转换效率在可行功率域 $[0, 5000]\text{ kW}$ 内保持恒定（$\eta_c = \eta_d = 0.90$），端口充电电量 $u_{c,t}$ 折算入库增量为 $\eta_c u_{c,t}$，端口向微网母线释放电量 $u_{d,t}$ 需消耗库容电量为 $u_{d,t}/\eta_d$；日内 $10\text{ min}$ 尺度下的静态自放电率忽略不计。
   \item \textbf{母线单向受电与柔性弃电可行假设}：微网与外网关口设有逆功率保护，仅允许单向购电（$p_t, q_t, e_t \ge 0$）；当极端午间光伏大发且前期已锁定刚性购电计划、同时储能达到容量上限 $10800\text{ kWh}$ 或充电功率上限时，微网可通过光伏逆变器功率限制实现柔性弃电（$w_t \ge 0$），不产生额外负电价罚款。
   \item \textbf{市场价格接受者（Price-Taker）与因果信息假设}：单一小区微网体量相对于外部大电网较小，其购电与调整行为不改变外网出清电价；在任意决策日 $d$ 的时刻 $H_0$，调控器严格只观测到历史已发生数据与当前已发布预报，绝无任何跨期未来信息预知能力。
-  \item \textbf{统一时间基准假设}：全系统所有时间序列（附件 1--4 的负载、光伏、电价与预报时间戳，以及结果表中的 $0{:}10$ 至 $0{:}00{+}1$ 时点标签、日内调控整点 $0/6/12/18$ 时和各图横轴）严格采用\textbf{北京时间（东八区，UTC$+8$）}，不引入夏令时与跨时区换算；“日”以北京时间 0:00 至 24:00 为界，次日 0:00 即当日 24:00，决策日 $d$ 的因果信息集合亦按该时间轴界定。
+  \item \textbf{统一时间基准与日边界假设}：全系统所有时间序列（附件 1--4 的负载、光伏、电价与预报时间戳，以及结果表中的 $0{:}10$ 至 $0{:}00{+}1$ 时点标签、日内调控整点 $0/6/12/18$ 时和各图横轴）统一采用标准当地时钟；单个自然“日”以 0:00 至 24:00 为界，次日 0:00 即当日 24:00，决策日 $d$ 的因果信息集合亦按该时间轴界定。
 \end{enumerate}
 
 \subsection{全局统一符号说明}
@@ -255,6 +324,10 @@
 
 \textbf{典型日“夜充—早放—午充—晚放”标准双循环结构：}在 00:00--04:00 与 20:00--24:00 夜间低谷期，微网大量低价购电并为储能补能；06:00--10:30 早高峰电价跃升（最高达 $\EdaPriceFixedMax$ 元/kWh），微网停止或大幅削减外购（如 10:00--10:10 购电量为 $0.00\text{ kWh}$），完全依靠储能放电与早间爬坡光伏支撑负载；11:00--15:30 午间光伏达峰叠加午间次低谷电价（如 12:00--12:10 购电 $\POneSlotTwelveKwh\text{ kWh}$，14:00--14:10 光伏盈余自给故购电 $0.00\text{ kWh}$），储能在 12:00--16:00 大举充电 $\POneBlkMidChgKwh\text{ kWh}$ 将 SOC 推升至上限 $10800\text{ kWh}$；进入 18:00--21:00 晚高峰高价区后，储能持续满功率放电（16:00--20:00 放电 $\POneBlkEveDisKwh\text{ kWh}$，20:00--20:10 外购电再次压降至 $0.00\text{ kWh}$），精准规避了尖峰购电支出。
 
+\subsubsection{本问小结}
+
+本问构建了无 $0\text{-}1$ 整数变量的周期稳态凸 LP 模型，并借助 KKT 对偶条件严格证明了双向损耗储能的充放电互补松弛性（定理~\ref{thm:complementarity}）。在典型日确定性场景下，自由边界方案 Opt-1A 求得最优稳态初末储电量 $\POneEInit\text{ kWh}$、全天购电量 $\POnePurchase\text{ kWh}$ 与最低总费用 $\POneCost$ 元（较固定初值对照节省 $\POneSavingVsB$ 元），确立了“夜充—早放—午充—晚放”双循环基准结构。由于确定性模型尚未刻画全年源荷随机波动与 $5$ 倍紧急惩罚风险，后续将在问题 2 中引入严格因果预测与非对称分位数安全裕度规划。
+
 % ==============================================================================
 \subsection{问题 2：非对称惩罚报童临界分位数理论与三流派赛马模型}
 % ==============================================================================
@@ -375,8 +448,12 @@
 
 表~\ref{tab:ext_ldr_comparison} 从多面体逼近理论与计算复杂度两端证实了 Quantile-MPC 的全面占优性：（1）\textbf{分段线性折点诱导的仿射函数类逼近间隙}：微网多阶段追索问题的真实最优策略是由单向购电下界 $q_t \ge 0$、非对称违约/上调折点（在 $q_t = p_t$ 处斜率跳变）、$5 c_t e_t$ 紧急惩罚折点及库容硬边界 $[\underline{E}, \overline{E}]$ 共同决定的\textbf{分段仿射饱和函数}。全局仿射规则强行以单一线性超平面逼近含高曲率折点的最优反馈律，导致全仿射 LDR（$L_{\mathrm{mem}}=6\text{ h}$ 与 $3\text{ h}$）为迁就历史极端情景而系统性过度备电，总购电费分别高达 $\ExtLdrJointSixCost$ 元与 $\ExtLdrJointThreeCost$ 元，显著劣于路线 A Quantile-MPC 的 $\ExtLdrMpcCost$ 元；即便释放储能仿射限制（购电仿射混合 LDR），总费用仍达 $\ExtLdrPurchSixCost$ 元。（2）\textbf{开环状态合规性与求解速率的量级优势}：全仿射储能规则在样本外厚尾扰动下无法保证线性外推库容恒落入 $[\underline{E}, \overline{E}]$，开环 SOC 合规率在 $L_{\mathrm{mem}}=6\text{ h}$ 时降至 $\ExtLdrJointSixOpenSat\%$，须依赖底层限幅器被动截断；而 Quantile-MPC 在各调控整点以实测 SOC 重新锚定初值并在线求解精确满足盒式约束的稀疏 LP，开环与闭环 SOC 合规率恒为 $100\%$，且单日求解耗时仅 $\ExtLdrMpcMs\text{ ms}$（较全仿射多情景 LP 的 $\ExtLdrJointSixMs\text{ ms}$ 快逾两个数量级）。
 
+\subsubsection{本问小结}
+
+针对固定分时电价与 $5$ 倍紧急惩罚下的日前随机规划，本问推导出计及储能往返效率回收的单阶段报童临界分位数 $\CritAlphaPTwo\%$，并揭示了多期积分偏差的阻尼对冲机理（命题~\ref{prop:mpib}）。离线赛马与多阶段对标表明，异方差动态分位数规划（路线 A）在日前场景全面优于历史联合轨迹 SAA-CVaR 与滚动盒子鲁棒方案，在日内场景亦以 $\ExtLdrMpcCost$ 元费用、$100\%$ 开环 SOC 合规率与 $\ExtLdrMpcMs\text{ ms}$ 耗时显著占优截断记忆 LDR；评估期 $334$ 天实际总购电费为 $\PTwoTotalCost$ 元（Oracle 遗憾率 $\PTwoRegretPct\%$）。鉴于无当日气象更新时极端阴冷日仍面临较高晚峰紧急购电风险，下文将在问题 3 引入多时刻滚动预报与分段线性日内追索调整。
+
 % ==============================================================================
-\subsection{问题 3：无重复计费分段线性调整模型、期权分位数退化与预报时刻消融分析}
+\subsection[问题 3：分段线性调整模型、期权退化与预报消融]{问题 3：无重复计费分段线性调整模型、期权分位数退化与预报时刻消融分析}
 % ==============================================================================
 
 \subsubsection{无重复计费分段线性凸成本恒等式与日前期权临界分位数机理}
@@ -446,7 +523,7 @@
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{fig8_emergency_heatmap}
-  \caption{评估期“月份$\times$24 小时”紧急购电时空分布热力图：(a) 问题 2 日前计划；(b) 问题 3 四时刻滚动 MPC（横轴为北京时间 UTC+8，虚线框为 18:00--21:00 晚高峰）}
+  \caption{评估期“月份$\times$24 小时”紧急购电时空分布热力图：(a) 问题 2 日前计划；(b) 问题 3 四时刻滚动 MPC（虚线框为 18:00--21:00 晚高峰）}
   \label{fig:emergency_heatmap}
 \end{figure}
 
@@ -505,6 +582,10 @@
   \item \textbf{孤立早/午调整的“半途摩擦陷阱”与锚点激活互补效应}：观察表~\ref{tab:ext_shapley_values} 中单元联盟 M1（仅 $\{06{:}00\}$）与 M2（仅 $\{12{:}00\}$）可见，二者相对 M0 的独立边际收益 $v(\{i\})$ 均为负值。其运筹学机理在于：若仅在早间 06:00 或午间 12:00 过早调整购电计划、却缺失 18:00 的晚峰前闭环兜底，控制器不仅为早/午间计划变更支付了 $0.5 c_t$ 下调违约沉没成本与 $1.5 c_t$ 上调溢价，而且午后漫长窗口内新生的云团遮挡误差仍会在 18:00--21:00 晚高峰击穿 SOC 下限触发 $5$ 倍重罚，陷入“既付调整摩擦费、又挨晚峰紧急罚”的双重损失。然而，\textbf{一旦联盟中包含 18:00 锚点（比较表~\ref{tab:ext_shapley_values} 中 M3 $\to$ M5、M3 $\to$ M6 以及 M5/M6 $\to$ M7），叠加 06:00 与 12:00 的边际贡献全部翻转为严格正值！}三时刻总协同溢价 $\sum_{i\in\mathcal{N}}[\phi_i - v(\{i\})]$ 高达 $+\ExtShapleySynergy$ 元（达大联盟总净省额的 $\ExtShapleySynergyPct\%$），证明多时刻滚动调控的价值并非各时点气象信息的简单线性相加，而是由“早午渐进修正 $+$ 晚峰前 18:00 状态闭环锁定”共同构成的超可加互补体系。
 \end{enumerate}
 
+\subsubsection{本问小结}
+
+本问建立了无重复计费的分段线性凸成本恒等式~\eqref{eq:p3_convex}，证明日内 $1.5$ 倍上调追索权使理想日前临界分位数对称退化为 $\CritAlphaPThreeDayAhead\%$ 中位数（命题~\ref{prop:fractile_shift}），并构建耦合次日晨前瞻尾窗的缩减时域 Quantile-MPC。评估期全年实际总购电费降至 $\PThreeTotalCost$ 元，较问题 2 净省 $\PThreeVsPTwoSaveYuan$ 元（降幅 $\PThreeVsPTwoSavePct\%$），紧急购电量压降 $\PThreeVsPTwoEmgDropPct\%$；全 $8$ 联盟 Shapley 值分解进一步证实 18:00 枢纽贡献了 $\ExtShapleyEighteenPct\%$ 的协同降本，且增设 09:00/15:00 本地实测状态重优化即可额外省费 $\AblMEightASaveYuan$ 元。上述机制仍基于静态分时电价，面对实时波动电价与净负荷的强耦合冲击，问题 4 将进一步构建源荷价协同预测与价格自适应调控体系。
+
 % ==============================================================================
 \subsection{问题 4：实时波动电价下的源荷价耦合预测与自适应套利演化}
 % ==============================================================================
@@ -542,7 +623,7 @@
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{fig7_cumulative_cost_evolution}
-  \caption{评估期四类策略累积购电费用（a）与累积 $5$ 倍紧急购电量（b）的演化轨迹（路线 A，v2；横轴为北京时间日历日）}
+  \caption{评估期四类策略累积购电费用（a）与累积 $5$ 倍紧急购电量（b）的演化轨迹（路线 A，v2）}
   \label{fig:cumulative_cost}
 \end{figure}
 
@@ -611,6 +692,10 @@
 
 图~\ref{fig:price_cvar}(b) 展示了全年 $334$ 天评估期上 $\lambda$ 扫描的样本外真实表现：在问题 4-2 中，因果点预测模型（$\lambda=0$）全年总购电费为 $\ExtPFourTwoPointCost$ 元、实测日成本 $\mathrm{CVaR}_{0.90}$ 为 $\ExtPFourTwoPointCVaR$ 元/天；而叠加 $\lambda = 0.15$ 与 $\lambda = 0.30$ 的历史电价情景 $\mathrm{CVaR}_{0.90}$ 惩罚后，全年总费用分别上升至 $\ExtPFourTwoCVarLowCost$ 元与 $\ExtPFourTwoCVarMidCost$ 元，实测日 $\mathrm{CVaR}_{0.90}$ 亦微升至 $\ExtPFourTwoCVarLowRisk$ 元/天与 $\ExtPFourTwoCVarMidRisk$ 元/天。同理，在有日内滚动调整的问题 4-3 中，点预测模型（$\lambda=0$）以总费用 $\ExtPFourThreePointCost$ 元、日 $\mathrm{CVaR}_{0.90} = \ExtPFourThreePointCVaR$ 元/天全面帕累托占优 $\lambda=0.15$ 的电价 CVaR 扩展（总费用 $\ExtPFourThreeCVarCost$ 元、日 $\mathrm{CVaR}_{0.90} = \ExtPFourThreeCVarRisk$ 元/天）。\textbf{这一严谨的样本外对照具有深刻的随机规划方法论启示}：由于第 3.4.1 节的因果岭回归耦合预测器与 $\text{AR}(1)$ 残差滤波已充分提取了电价尖峰的可预测条件均值结构，且异方差高分位电量缓冲与价格感知蓄能已针对晚峰高价风险建立物理库容防御，再对小样本历史电价残差轨迹施加情景 $\mathrm{CVaR}_{0.90}$ 鲁棒化会导致对过往孤立价格毛刺的“双重防御（Double Hedging）”，反而在常规日牺牲了午间鸭子曲线深谷的套利灵活性。因此，正式方案锁定 $\lambda=0$ 的因果耦合点预测电价架构兼具简约性与样本外最优性。
 
+\subsubsection{本问小结}
+
+面向实时波动电价的正午“鸭子曲线”深谷与晚峰源荷价同向并发风险，本问构建了“同星期基线 $+$ 因果岭回归净负荷耦合 $+$ 日内 $\text{AR}(1)$ 滤波”三层电价预测器，推导出源荷价正相关下的广义报童临界分位数严格上移定理（命题~\ref{prop:p4_fractile_shift}，实测紧急并发极值处抬升至 $\ExtAlphaPFourEmgMax\%$），并通过均值-$\mathrm{CVaR}_{0.90}$ 扩展实验证实了 $\lambda=0$ 点预测耦合架构的样本外帕累托占优性。评估期内，问题 4-2 与问题 4-3 实际总购电费分别为 $\PFourTwoTotalCost$ 元与 $\PFourThreeTotalCost$ 元，日内滚动调控净省 $\PFourIntradaySaveYuan$ 元（降幅 $\PFourIntradaySavePct\%$），同时驱动储能晚峰放电灵活度提升 $+\EdaEveStdGainPct\%$、全年实际套利价差拓宽至 $\EdaFourThreeSpread$ 元/kWh。下文第 3.5 节与第四章将进一步开展策略迭代复盘、超参数稳健性检验及电池退化双目标权衡分析。
+
 % ==============================================================================
 \subsection{策略迭代分析：从固定阻尼基线 v1 到晚峰前 SOC 保底与价格感知蓄能 v2}
 % ==============================================================================
@@ -627,7 +712,14 @@ v2 在保持全部物理约束、因果信息边界与线性规划结构不变�
 
 \input{tables/v1_vs_v2_comparison}
 
-表~\ref{tab:v1_vs_v2_comparison} 给出四类情景下 v1 与 v2 的全年对比。v2 在四个情景中全部同时降低了总费用与紧急购电费，四情景合计总购电费由 $\VOnePortfolioTotalCost$ 元降至 $\VTwoPortfolioTotalCost$ 元，净节省 $\VTwoVsVOnePortfolioSaveYuan$ 元（$\VTwoVsVOnePortfolioSavePct\%$），紧急购电费合计下降 $\VTwoVsVOnePortfolioEmgCostSaveYuan$ 元（$\VTwoVsVOnePortfolioEmgCostDropPct\%$），紧急购电量下降 $\VTwoVsVOnePortfolioEmgKwhDropPct\%$。分情景看，具有日内追索权的问题 3 与问题 4-3 受益更大：紧急购电费分别下降 $\VTwoVsVOnePThreeEmgCostDropPct\%$ 与 $\VTwoVsVOnePFourThreeEmgCostDropPct\%$，总费用分别节省 $\VTwoVsVOnePThreeSaveYuan$ 元与 $\VTwoVsVOnePFourThreeSaveYuan$ 元；仅有日前计划的问题 2 与问题 4-2 的紧急费降幅为 $\VTwoVsVOnePTwoEmgCostDropPct\%$ 与 $\VTwoVsVOnePFourTwoEmgCostDropPct\%$，总费用节省分别为 $\VTwoVsVOnePTwoSaveYuan$ 元与 $\VTwoVsVOnePFourTwoSaveYuan$ 元。这一差异的原因是，晚峰前 SOC 保底需要与日内重优化协同才能充分发挥作用：日前方案只能按先验设定保底水平，而 18:00 重优化则能依据已实测的 SOC 动态调整保底，从而以较小的备电代价换取更大的紧急费削减。总费用降幅（不足 $1\%$）明显小于紧急费降幅，是因为晚峰前多备的电量须以计划电价支付，并损失往返效率，紧急费的减少已部分被这一保险成本抵消；该结果也与第 4.1 节灵敏度分析一致，即在最优点附近目标函数相当平坦。按场景看，v2 将紧急购电天数分别减少 $\VTwoVsVOnePTwoEmgDaysDrop$、$\VTwoVsVOnePThreeEmgDaysDrop$、$\VTwoVsVOnePFourTwoEmgDaysDrop$ 与 $\VTwoVsVOnePFourThreeEmgDaysDrop$ 天，说明改进来自对晚峰缺电事件的系统性压制，而不仅是个别极端日的偶然受益。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig12_v1_v2_comparison}
+  \caption{策略迭代验证：冬至典型高负荷日（2025.12.21）v1 基线与 v2 正式版的储能 SOC 轨迹（a）及早/晚峰逐时段紧急购电削减（b）对比}
+  \label{fig:v1_v2_comparison}
+\end{figure}
+
+表~\ref{tab:v1_vs_v2_comparison} 给出四类情景下 v1 与 v2 的全年对比，图~\ref{fig:v1_v2_comparison} 则以冬至典型高负荷日（2025.12.21）为例直观刻画了 v2 在分钟级轨迹上的改善机理。从图~\ref{fig:v1_v2_comparison}(a) 可见，v2 在清晨蓄能及 18:00 晚峰前保底阶段均维持了更高的安全裕度（18:50--20:30 晚峰下行段持续多留存 $+183.5\text{ kWh}$ 库容，使 20:30 仍保有 $1.86\text{ MWh}$ 对比 v1 的 $1.68\text{ MWh}$）；相应地，图~\ref{fig:v1_v2_comparison}(b) 显示 20:40 晚峰最大单步缺电脉冲由 $288.6\text{ kWh}$ 锐减 $57.2\%$ 至 $123.5\text{ kWh}$，10:00 早峰缺电亦由 $360.3\text{ kWh}$ 压降至 $125.2\text{ kWh}$，带动当日总紧急购电量在问题 3 与问题 4-3 中分别削减 $16.1\%$（$2157.6 \to 1810.0\text{ kWh}$，单日省 $1{,}611$ 元）与 $12.9\%$（$2084.4 \to 1814.9\text{ kWh}$，单日省 $1{,}748$ 元）。在全年尺度上，v2 在四个情景中全部同时降低了总费用与紧急购电费，四情景合计总购电费由 $\VOnePortfolioTotalCost$ 元降至 $\VTwoPortfolioTotalCost$ 元，净节省 $\VTwoVsVOnePortfolioSaveYuan$ 元（$\VTwoVsVOnePortfolioSavePct\%$），紧急购电费合计下降 $\VTwoVsVOnePortfolioEmgCostSaveYuan$ 元（$\VTwoVsVOnePortfolioEmgCostDropPct\%$），紧急购电量下降 $\VTwoVsVOnePortfolioEmgKwhDropPct\%$。分情景看，具有日内追索权的问题 3 与问题 4-3 受益更大：紧急购电费分别下降 $\VTwoVsVOnePThreeEmgCostDropPct\%$ 与 $\VTwoVsVOnePFourThreeEmgCostDropPct\%$，总费用分别节省 $\VTwoVsVOnePThreeSaveYuan$ 元与 $\VTwoVsVOnePFourThreeSaveYuan$ 元；仅有日前计划的问题 2 与问题 4-2 的紧急费降幅为 $\VTwoVsVOnePTwoEmgCostDropPct\%$ 与 $\VTwoVsVOnePFourTwoEmgCostDropPct\%$，总费用节省分别为 $\VTwoVsVOnePTwoSaveYuan$ 元与 $\VTwoVsVOnePFourTwoSaveYuan$ 元。这一差异的原因是，晚峰前 SOC 保底需要与日内重优化协同才能充分发挥作用：日前方案只能按先验设定保底水平，而 18:00 重优化则能依据已实测的 SOC 动态调整保底，从而以较小的备电代价换取更大的紧急费削减。总费用降幅（不足 $1\%$）明显小于紧急费降幅，是因为晚峰前多备的电量须以计划电价支付，并损失往返效率，紧急费的减少已部分被这一保险成本抵消；该结果也与第 4.1 节灵敏度分析一致，即在最优点附近目标函数相当平坦。按场景看，v2 将紧急购电天数分别减少 $\VTwoVsVOnePTwoEmgDaysDrop$、$\VTwoVsVOnePThreeEmgDaysDrop$、$\VTwoVsVOnePFourTwoEmgDaysDrop$ 与 $\VTwoVsVOnePFourThreeEmgDaysDrop$ 天，说明改进来自对晚峰缺电事件的系统性压制，而不仅是个别极端日的偶然受益。
 
 % ==============================================================================
 \section{模型的评价、灵敏度分析与推广}
@@ -700,6 +792,21 @@ v2 在保持全部物理约束、因果信息边界与线性规划结构不变�
 \end{enumerate}
 
 % ==============================================================================
+\section{结论与展望}
+% ==============================================================================
+
+本文围绕非孤岛式微网在确定性典型日、固定分时电价随机日前规划、多时刻滚动预报日内调整及实时波动电价协同调控四类递进情景下的最优运行问题，构建了一套严格遵循因果信息边界、理论推导与工程可复现性并重的多阶段凸优化与随机控制体系，主要研究结论如下：
+\begin{enumerate}
+  \item \textbf{确定性基准与凸优化精确松弛机理（问题 1）}：建立计及双向充放效率与柔性弃电松弛的连续凸 LP 模型，利用 KKT 对偶最优性条件严格证明在正电价或微正则项下储能同时充放电严格次优（定理~\ref{thm:complementarity}），无需 $0\text{-}1$ 整数变量即可确保毫秒级精确求解。自由稳态寻优方案 Opt-1A 求得最优初末储电量 $\POneEInit\text{ kWh}$、全天最低购电总费用 $\POneCost$ 元（较固定初值方案节省 $\POneSavingVsB$ 元），确立了双循环套利的物理基准。
+  \item \textbf{日前报童分位数理论、多期积分偏差对冲与 LDR 对标（问题 2）}：推导出计及储能往返效率回收的单阶段非对称惩罚报童临界分位数 $\CritAlphaPTwo\%$，并严格刻画了多阶段高分位轨迹的一阶过备电与二阶反射壁触底偏差（命题~\ref{prop:mpib}）。1 月离线赛马与多阶段对标表明，异方差动态分位数规划（路线 A）在经济性、开环 SOC 合规率（$100\%$）与计算耗时（$\ExtLdrMpcMs\text{ ms}$）上全面占优 SAA-CVaR、滚动盒子鲁棒及截断记忆仿射决策规则（LDR）；评估期 $334$ 天实际总费用为 $\PTwoTotalCost$ 元（Oracle 遗憾率 $\PTwoRegretPct\%$），且全系统通过反事实未来扰动零泄露检验（最大偏差 $\ZeroLeakageMaxDiff\text{ kWh}$）。
+  \item \textbf{分段线性追索期权退化与合作博弈 Shapley 协同归因（问题 3）}：建立无重复计费的分段线性凸调整成本模型，证明日内 $1.5$ 倍上调追索权使日前临界分位数退化为 $\CritAlphaPThreeDayAhead\%$ 中位数（命题~\ref{prop:fractile_shift}）。缩减时域 Quantile-MPC 将全年实际总费用压降至 $\PThreeTotalCost$ 元，较问题 2 净省 $\PThreeVsPTwoSaveYuan$ 元（降幅 $\PThreeVsPTwoSavePct\%$），紧急购电量锐减 $\PThreeVsPTwoEmgDropPct\%$；全 $8$ 联盟 Shapley 值精确归因揭示 18:00 闭环节点独自贡献 $\ExtShapleyEighteenPct\%$（$\ExtShapleyEighteen$ 元）并激发出 $+\ExtShapleySynergy$ 元超模协同溢价，增设 09:00/15:00 本地量测重优化无需额外气象预报即可再省 $\AblMEightASaveYuan$ 元（捕获完美预报上界的 $\AblMEightACapturePct\%$）。
+  \item \textbf{源荷价耦合广义报童理论、策略迭代与电池退化 Pareto 拐点（问题 4 与第四章）}：针对实时波动电价与净负荷异常的强正相关性，推导出广义报童临界分位数上移公式（命题~\ref{prop:p4_fractile_shift}），并通过电价均值-$\mathrm{CVaR}_{0.90}$ 对照证实因果耦合点预测架构的样本外占优性；评估期内问题 4-2 与问题 4-3 实际总费用分别为 $\PFourTwoTotalCost$ 元与 $\PFourThreeTotalCost$ 元，日内滚动调控净省 $\PFourIntradaySaveYuan$ 元（降幅 $\PFourIntradaySavePct\%$）。进一步地，由 v1 升级至 v2 晚峰前保底与价格感知蓄能策略在四情景合计净省 $\VTwoVsVOnePortfolioSaveYuan$ 元（紧急购电费下降 $\VTwoVsVOnePortfolioEmgCostDropPct\%$）；双目标 Pareto 前沿分析识别出 $c_{\mathrm{deg}} \in [0.08, 0.12]$ 元/kWh 工程黄金拐点，可在不推高纯购电费用的前提下有效削减无效电池吞吐（日均循环由 $\ExtParetoZeroCyc$ 次压降至 $\ExtParetoMidCyc$ 次）。
+\end{enumerate}
+
+展望未来工程应用，本文提出的纯连续稀疏凸 LP 与缩减时域 Quantile-MPC 框架兼具毫秒级实时求解能力、严苛的因果隔离可信度与灵活的约束扩展接口，可直接部署于工商业园区与社区级微网能量管理系统（EMS），为高比例分布式新能源并网下的日前投标与日内闭环调度提供高效决策引擎；结合精细化非线性电化学寿命模型与双向电力现货交易规则拓展后，该框架亦有望推广至虚拟电厂（VPP）聚合调控、多微网共享储能及光储充一体化微网的协同优化运行。
+
+% ==============================================================================
+\clearpage
 \begin{thebibliography}{99}
 
 \bibitem{ref1}
@@ -709,40 +816,42 @@ Shapiro A, Dentcheva D, Ruszczy\'{n}ski A. Lectures on Stochastic Programming: M
 Rawlings J B, Mayne D Q, Diehl M. Model Predictive Control: Theory, Computation, and Design[M]. 2nd ed. Santa Barbara: Nob Hill Publishing, 2017.
 
 \bibitem{ref3}
-康重庆, 夏清, 刘梅. 电力系统负荷预测[M]. 2版. 北京: 中国电力出版社, 2017.
+康重庆, 夏清, 刘梅. 电力系统负荷预测[M]. 2版. 北京: 中国电力出版社, 2016.
 
 \bibitem{ref4}
-郭力, 刘文建, 焦冰琦, 等. 独立微网系统的多时间尺度协调优化调度[J]. 中国电机工程学报, 2014, 34(4): 524-533.
+郭力, 刘文建, 焦冰琦, 等. 独立微网系统的多目标优化规划设计方法[J]. 中国电机工程学报, 2014, 34(4): 524-536.
 
 \bibitem{ref5}
 王成山, 武震, 李鹏. 微电网关键技术研究[J]. 电工技术学报, 2014, 29(2): 1-12.
 
 \bibitem{ref6}
-Li Z, Wu W, Zhang B, et al. Dynamic Economic Dispatch Using Lagrangian Relaxation With Multiplier Updates Based on a Quasi-Newton Method[J]. IEEE Transactions on Power Systems, 2013, 28(4): 4516-4527. (Complementarity relaxation of lossy energy storage in convex dispatch).
+Li Z, Wu W, Zhang B, et al. Dynamic Economic Dispatch Using Lagrangian Relaxation With Multiplier Updates Based on a Quasi-Newton Method[J]. IEEE Transactions on Power Systems, 2013, 28(4): 4516-4527.\ \href{https://doi.org/10.1109/TPWRS.2013.2267057}{DOI: 10.1109/TPWRS.2013.2267057}.
 
 \bibitem{ref7}
 CAISO. What the Duck Curve Tells Us About Managing a Green Grid[R]. Folsom, CA: California Independent System Operator, 2016.
 
 \bibitem{ref8}
-Rockafellar R T, Uryasev S. Optimization of Conditional Value-at-Risk[J]. Journal of Risk, 2000, 2(3): 21-41.
+Rockafellar R T, Uryasev S. Optimization of Conditional Value-at-Risk[J]. Journal of Risk, 2000, 2(3): 21-41.\ \href{https://doi.org/10.21314/JOR.2000.038}{DOI: 10.21314/JOR.2000.038}.
 
 \bibitem{ref9}
-Huangfu Q, Hall J A J. Parallelizing the Dual Revised Simplex Method[J]. Mathematical Programming Computation, 2018, 10(1): 119-142. (HiGHS high-performance linear programming solver).
+Huangfu Q, Hall J A J. Parallelizing the Dual Revised Simplex Method[J]. Mathematical Programming Computation, 2018, 10(1): 119-142.\ \href{https://doi.org/10.1007/s12532-017-0130-5}{DOI: 10.1007/s12532-017-0130-5}.
 
 \bibitem{ref10}
-Ben-Tal A, Goryashko A, Guslitzer E, Nemirovski A. Adjustable Robust Solutions of Uncertain Linear Programs[J]. Mathematical Programming, 2004, 99(2): 351-376.
+Ben-Tal A, Goryashko A, Guslitzer E, Nemirovski A. Adjustable Robust Solutions of Uncertain Linear Programs[J]. Mathematical Programming, 2004, 99(2): 351-376.\ \href{https://doi.org/10.1007/s10107-003-0454-y}{DOI: 10.1007/s10107-003-0454-y}.
 
 \bibitem{ref11}
-Shapley L S. A Value for $n$-Person Games[C]//Kuhn H W, Tucker A W, eds. Contributions to the Theory of Games, Volume II (Annals of Mathematics Studies, No. 28). Princeton: Princeton University Press, 1953: 307-317.
+Shapley L S. A Value for \textit{n}-Person Games[C]//\allowbreak Kuhn H W, Tucker A W, eds. Contributions to the Theory of Games, Volume~II (Annals of Mathematics Studies, No.~28). Princeton: Princeton University Press, 1953: 307-317.
 
 \bibitem{ref12}
-Xu B, Oudalov A, Ulbig A, Andersson G, Kirschen D S. Modeling of Lithium-Ion Battery Degradation for Cell Life Assessment[J]. IEEE Transactions on Smart Grid, 2018, 9(2): 1131-1140.
+Xu B, Oudalov A, Ulbig A, Andersson G, Kirschen D S. Modeling of Lithium-Ion Battery Degradation for Cell Life Assessment[J]. IEEE Transactions on Smart Grid, 2018, 9(2): 1131-1140. \href{https://doi.org/10.1109/TSG.2016.2578950}{DOI: 10.1109/TSG.2016.2578950}.
 
 \end{thebibliography}
 
 % ==============================================================================
-\newpage
-\begin{appendices}
+\clearpage
+\appendix
+\renewcommand{\thesection}{附录~\Alph{section}}
+\addtocontents{toc}{\protect\setlength{\protect\cftsecnumwidth}{3.8em}}
 
 \section{核心多阶段严格因果滚动调控算法伪代码}
 
@@ -821,6 +930,7 @@ for d in range(0, 365):
             E_slots[d, t] = E_curr
 \end{lstlisting}
 
+\clearpage
 \section{项目可复现代码模块与单源真相流水线说明}
 
 本项目全部计算、审计、制表与可视化代码均采用模块化组织，支持一键端到端无幻觉复现：
@@ -829,15 +939,14 @@ for d in range(0, 365):
   \item \nolinkurl{src/benchmark_jan.py} 与 \nolinkurl{src/microgrid_core.py}：因果特征与预测引擎、HiGHS 稀疏凸 LP 求解器、1 月三流派赛马及反事实零未来信息泄露验证、全年滚动执行与附件 5 标准模板导出器；
   \item \nolinkurl{src/problem1_lp.py}、\nolinkurl{src/problem2_saa.py}、\nolinkurl{src/problem3_mpc.py}、\nolinkurl{src/problem4_price.py}：问题 1--4 主求解脚本及问题 3 全年预报时刻消融实验（M0--M8c），生成 \nolinkurl{results/result1.xlsx}--\nolinkurl{result4-3.xlsx} 与 \nolinkurl{results/metrics.json}；
   \item \nolinkurl{src/audit.py}：完全独立于求解器的纯物理守恒、储能边界、因果结构与分段计费逐格核验审计脚本；
-  \item \nolinkurl{src/run_sensitivity.py}、\nolinkurl{src/build_tables.py} 与 \nolinkurl{src/plot_figures.py}：参数灵敏度扫描、基础结果 LaTeX 表格片段与 \nolinkurl{paper/metrics.tex} 自动生成（连同正文符号说明表共构成 $19$ 张基础表），以及 $9$ 幅 $300\text{ DPI}$ 基础科研图件渲染导出；
-  \item \nolinkurl{src/optimization_extensions.py}：多阶段仿射决策规则（LDR）横向对标、全 $8$ 联盟合作博弈 Shapley 值归因、源荷价耦合广义报童与电价均值-$\mathrm{CVaR}_{0.90}$ 扩展、电池循环退化双目标 Pareto 前沿扫描，自动生成 $3$ 张扩展表（\nolinkurl{ext_ldr_comparison}、\nolinkurl{ext_shapley_values}、\nolinkurl{ext_pareto_frontier}）、\nolinkurl{paper/ext_metrics.tex} 与 $3$ 幅扩展科研图件（全文共计 $19$ 张基础表 $+$ $3$ 张扩展表、$12$ 幅图件）。
+  \item \nolinkurl{src/run_sensitivity.py}、\nolinkurl{src/build_tables.py} 与 \nolinkurl{src/plot_figures.py}：参数灵敏度扫描、基础结果 LaTeX 表格片段与 \nolinkurl{paper/metrics.tex} 自动生成（连同正文符号说明表共构成 $19$ 张基础表），以及 $10$ 幅 $300\text{ DPI}$ 基础科研图件渲染导出；
+  \item \nolinkurl{src/optimization_extensions.py}：多阶段仿射决策规则（LDR）横向对标、全 $8$ 联盟合作博弈 Shapley 值归因、源荷价耦合广义报童与电价均值-$\mathrm{CVaR}_{0.90}$ 扩展、电池循环退化双目标 Pareto 前沿扫描，自动生成 $3$ 张扩展表（\nolinkurl{ext_ldr_comparison}、\nolinkurl{ext_shapley_values}、\nolinkurl{ext_pareto_frontier}）、\nolinkurl{paper/ext_metrics.tex} 与 $3$ 幅扩展科研图件（全文共计 $19$ 张基础表 $+$ $3$ 张扩展表、$13$ 幅图件）。
 \end{itemize}
 
-\end{appendices}
-
+\clearpage
+\phantomsection
 \section*{学术规范与诚信声明}
+\addcontentsline{toc}{section}{学术规范与诚信声明}
 本文系《最优化原理与方法》课程结课论文。作者郑重声明：文中全部数学模型构建、理论定理证明、优化算法求解与结果分析均由作者独立完成并经独立审计脚本（\nolinkurl{src/audit.py}）逐项复核；论文中所有计算指标与表格数值均由可复现程序单源自动导出，未手写或篡改任何实验数据。凡引用他人研究成果、公开文献与数据集之处均已按学术规范明确标注来源。在代码调试、文献线索检索与文字排版润色过程中合规使用了 AI 辅助工具，作者对全文推导与结论的真实性、准确性与学术严谨性负全部责任。
-
-\par\medskip\noindent\hfill 课程名称：《最优化原理与方法》\quad 作者姓名：\underline{\hspace{2.3cm}}\quad 学号：\underline{\hspace{2.3cm}}\par
 
 \end{document}

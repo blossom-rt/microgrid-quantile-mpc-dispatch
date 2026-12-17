@@ -1499,7 +1499,8 @@ def plot_fig9_pareto_degradation(ext: Dict[str, object]) -> List[Path]:
     emg_mwh = np.array([r["emergency_kwh"] / 1e3 for r in frontier])
     tp_mwh = np.array([r["total_throughput_mwh"] for r in frontier])
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.4), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 5.5), constrained_layout=True)
+    fig.set_constrained_layout_pads(wspace=0.06)
 
     # Panel (a): Pareto Frontier (Throughput/Cycles vs Grid Purchase Cost)
     ax1.plot(cycles, grid_wan, color=C_BLUE, lw=2.3, marker="o", ms=7.0, label="纯购电成本 Pareto 前沿", zorder=4)
@@ -1509,13 +1510,13 @@ def plot_fig9_pareto_degradation(ext: Dict[str, object]) -> List[Path]:
 
     # Carefully position point labels on Panel (a) to prevent collisions
     offsets = {
-        0.00: (10, -16),
-        0.02: (12, 12),
-        0.05: (-12, -26),
-        0.08: (-6, 22),
-        0.12: (-54, -22),
-        0.16: (10, 8),
-        0.20: (10, 6),
+        0.00: (10, -18),
+        0.02: (12, 14),
+        0.05: (-14, -28),
+        0.08: (-18, 26),
+        0.12: (-56, -24),
+        0.16: (10, 10),
+        0.20: (10, 8),
     }
     for cd, cyc, gw in zip(cdegs, cycles, grid_wan):
         dx, dy = offsets.get(round(float(cd), 2), (6, 8))
@@ -1523,10 +1524,12 @@ def plot_fig9_pareto_degradation(ext: Dict[str, object]) -> List[Path]:
         ax1.annotate(
             f"$c_{{\\mathrm{{deg}}}}={cd:.2f}$",
             xy=(cyc, gw), xytext=(dx, dy), textcoords="offset points",
-            fontsize=7.7, fontweight="bold" if is_knee else "normal",
+            fontsize=8.8, fontweight="bold" if is_knee else "normal",
             color=C_RED if is_knee else C_DARK,
             ha="left" if dx >= 0 else "right",
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.88),
             arrowprops=dict(arrowstyle="-", color=C_RED if is_knee else C_GRAY, lw=0.8),
+            zorder=7,
         )
 
     # Highlight Pareto optimal knee point c_deg = 0.12 (lowest grid cost + large cycle/emergency reduction)
@@ -1543,7 +1546,7 @@ def plot_fig9_pareto_degradation(ext: Dict[str, object]) -> List[Path]:
 
     h1, l1 = ax1.get_legend_handles_labels()
     h2, l2 = ax1_r.get_legend_handles_labels()
-    ax1.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=8.0, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+    ax1.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=8.8, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
     # Panel (b): Stepwise Cycle Degradation & Emergency Energy Response
     x_pos = np.arange(len(cdegs))
@@ -1553,9 +1556,13 @@ def plot_fig9_pareto_degradation(ext: Dict[str, object]) -> List[Path]:
     line_emg, = ax2_r.plot(x_pos, emg_mwh, color=C_ORANGE, lw=2.1, marker="D", ms=6.2, label="全年 5 倍紧急购电量 (MWh)", zorder=5)
 
     for idx_x, (b, cyc, em) in enumerate(zip(bars, cycles, emg_mwh)):
-        ax2.text(b.get_x() + b.get_width() / 2.0, cyc + 0.03, f"{cyc:.2f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=C_BLUE)
-        dy_e = 2.2 if idx_x not in (2, 3) else -5.2
-        ax2_r.text(idx_x, em + dy_e, f"{em:.1f}", ha="center", va="bottom" if dy_e > 0 else "top", fontsize=7.6, color=C_ORANGE, fontweight="bold")
+        ax2.text(b.get_x() + b.get_width() / 2.0, cyc + 0.03, f"{cyc:.2f}", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color=C_BLUE)
+        dy_e = 2.6 if idx_x not in (2, 3) else -5.4
+        ax2_r.text(
+            idx_x, em + dy_e, f"{em:.1f}", ha="center", va="bottom" if dy_e > 0 else "top",
+            fontsize=8.6, color=C_ORANGE, fontweight="bold", zorder=7,
+            bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="none", alpha=0.88),
+        )
 
     ax2.set_xticks(x_pos)
     ax2.set_xticklabels([f"{cd:.2f}" for cd in cdegs])
@@ -1568,9 +1575,9 @@ def plot_fig9_pareto_degradation(ext: Dict[str, object]) -> List[Path]:
 
     h3, l3 = ax2.get_legend_handles_labels()
     h4, l4 = ax2_r.get_legend_handles_labels()
-    ax2.legend(h3 + h4, l3 + l4, loc="upper right", fontsize=8.0, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+    ax2.legend(h3 + h4, l3 + l4, loc="upper right", fontsize=8.8, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
-    fig.suptitle("问题 3（334 天评估期）考虑电池循环退化惩罚的双目标 Pareto 前沿与循环阶梯退化特征", y=1.03, fontsize=11.5, fontweight="bold")
+    fig.suptitle("问题 3（334 天评估期）考虑电池循环退化惩罚的双目标 Pareto 前沿与循环阶梯退化特征", y=1.055, fontsize=12.0, fontweight="bold")
     return _save_fig(fig, "fig9_pareto_degradation")
 
 
@@ -1588,11 +1595,11 @@ def plot_fig10_shapley_and_ldr(ext: Dict[str, object]) -> List[Path]:
     traj = b_blk["trajectories"]
     dates = pd.to_datetime(traj["dates"])
 
-    fig = plt.figure(figsize=(14.4, 5.8), constrained_layout=True)
-    outer = gridspec.GridSpec(1, 2, width_ratios=[1.02, 1.08], figure=fig, wspace=0.18)
+    fig = plt.figure(figsize=(14.4, 6.2), constrained_layout=True)
+    outer = gridspec.GridSpec(1, 2, width_ratios=[1.02, 1.08], figure=fig, wspace=0.14)
 
     # --- Panel (a): M0-M7 Coalition Savings + Standalone vs Shapley Decomposition ---
-    left_gs = gridspec.GridSpecFromSubplotSpec(2, 1, height_ratios=[1.25, 0.95], subplot_spec=outer[0], hspace=0.38)
+    left_gs = gridspec.GridSpecFromSubplotSpec(2, 1, height_ratios=[1.15, 1.0], subplot_spec=outer[0], hspace=0.22)
     ax_a1 = fig.add_subplot(left_gs[0])
     ax_a2 = fig.add_subplot(left_gs[1])
 
@@ -1603,13 +1610,13 @@ def plot_fig10_shapley_and_ldr(ext: Dict[str, object]) -> List[Path]:
     bars_a = ax_a1.bar(np.arange(8), sav_wan, width=0.62, color=bar_cols, edgecolor=C_DARK, linewidth=0.7)
     for b, val in zip(bars_a, sav_wan):
         if val >= 0:
-            ax_a1.text(b.get_x() + b.get_width() / 2.0, val + 2.5, f"{val:+.1f}万", ha="center", va="bottom", fontsize=7.4, fontweight="bold")
+            ax_a1.text(b.get_x() + b.get_width() / 2.0, val + 2.8, f"{val:+.1f}万", ha="center", va="bottom", fontsize=8.2, fontweight="bold")
         else:
-            ax_a1.text(b.get_x() + b.get_width() / 2.0, val - 2.8, f"{val:+.1f}万", ha="center", va="top", fontsize=7.4, fontweight="bold", color=C_RED)
+            ax_a1.text(b.get_x() + b.get_width() / 2.0, val - 3.0, f"{val:+.1f}万", ha="center", va="top", fontsize=8.2, fontweight="bold", color=C_RED)
     ax_a1.axhline(0.0, color=C_DARK, lw=1.0)
     ax_a1.set_xticks(np.arange(8))
-    ax_a1.set_xticklabels(m_lbls, fontsize=7.8)
-    ax_a1.set_ylim(-76.0, max(sav_wan) * 1.24)
+    ax_a1.set_xticklabels(m_lbls, fontsize=8.4)
+    ax_a1.set_ylim(-78.0, max(sav_wan) * 1.26)
     ax_a1.set_ylabel("较 M0 全年净省 (万元)")
     ax_a1.set_title("(a1) 8 组预报时刻联盟组合全年（334 天）降本绩效对比")
 
@@ -1623,19 +1630,19 @@ def plot_fig10_shapley_and_ldr(ext: Dict[str, object]) -> List[Path]:
     b_st = ax_a2.bar(x_e - bw_s / 2, st_wan, width=bw_s, color=C_SKY, edgecolor=C_DARK, label="独立引入边际净省 $v(\\{i\\})$")
     b_ph = ax_a2.bar(x_e + bw_s / 2, ph_wan, width=bw_s, color=C_BLUE, edgecolor=C_DARK, label="精确 Shapley 归因 $\\phi_i$")
     for b1, b2, v1, v2, p2 in zip(b_st, b_ph, st_wan, ph_wan, ph_pct):
-        ax_a2.text(b1.get_x() + b1.get_width() / 2.0, v1 + (2.5 if v1 >= 0 else -2.8), f"{v1:+.1f}", ha="center", va="bottom" if v1 >= 0 else "top", fontsize=7.4)
+        ax_a2.text(b1.get_x() + b1.get_width() / 2.0, v1 + (2.8 if v1 >= 0 else -3.2), f"{v1:+.1f}", ha="center", va="bottom" if v1 >= 0 else "top", fontsize=8.2)
         lbl_2 = f"{v2:+.1f}\n({p2:.1f}%)" if v2 >= 0 else f"{v2:+.1f} ({p2:.1f}%)"
-        ax_a2.text(b2.get_x() + b2.get_width() / 2.0, v2 + (2.5 if v2 >= 0 else -2.8), lbl_2, ha="center", va="bottom" if v2 >= 0 else "top", fontsize=7.3, fontweight="bold", color=C_BLUE if v2 >= 0 else C_RED)
+        ax_a2.text(b2.get_x() + b2.get_width() / 2.0, v2 + (2.8 if v2 >= 0 else -3.2), lbl_2, ha="center", va="bottom" if v2 >= 0 else "top", fontsize=8.2, fontweight="bold", color=C_BLUE if v2 >= 0 else C_RED)
     ax_a2.axhline(0.0, color=C_DARK, lw=0.9)
     ax_a2.set_xticks(x_e)
-    ax_a2.set_xticklabels(["06:00 预报更新", "12:00 预报更新", "18:00 预报更新"], fontsize=8.4)
-    ax_a2.set_ylim(-76.0, max(ph_wan) * 1.38)
+    ax_a2.set_xticklabels(["06:00 预报更新", "12:00 预报更新", "18:00 预报更新"], fontsize=8.8)
+    ax_a2.set_ylim(-84.0, max(ph_wan) * 1.44)
     ax_a2.set_ylabel("降本归因 (万元)")
     ax_a2.set_title(f"(a2) 合作博弈 Shapley 值精确分解（联盟协同增益 $\\Delta_{{\\mathrm{{syn}}}}={sh_c['total_synergistic_gain']/1e4:+.2f}$ 万元）")
-    ax_a2.legend(loc="upper left", fontsize=7.7, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+    ax_a2.legend(loc="upper left", fontsize=8.4, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
     # --- Panel (b): Jan 8-31 LDR vs Quantile-MPC Cumulative Cost Gap & Representative SOC ---
-    right_gs = gridspec.GridSpecFromSubplotSpec(2, 1, height_ratios=[1.1, 1.0], subplot_spec=outer[1], hspace=0.40)
+    right_gs = gridspec.GridSpecFromSubplotSpec(2, 1, height_ratios=[1.1, 1.0], subplot_spec=outer[1], hspace=0.22)
     ax_b1 = fig.add_subplot(right_gs[0])
     ax_b2 = fig.add_subplot(right_gs[1])
 
@@ -1650,11 +1657,11 @@ def plot_fig10_shapley_and_ldr(ext: Dict[str, object]) -> List[Path]:
     ax_b1.axhline(0.0, color=C_BLUE, lw=2.0, label="Quantile-MPC 基准 (0.00 万)")
     ax_b1.set_xticks(pd.to_datetime(["2025-01-08", "2025-01-13", "2025-01-18", "2025-01-23", "2025-01-28", "2025-01-31"]))
     ax_b1.set_xticklabels(["1/08", "1/13", "1/18", "1/23", "1/28", "1/31"])
-    ax_b1.set_ylim(-0.3, 8.2)
+    ax_b1.set_ylim(-0.3, 8.6)
     ax_b1.set_ylabel("相对 MPC 累计超支 (万元)")
     ax_b1.set_title("(b1) 1 月 8–31 日 LDR 基准相对 Quantile-MPC 的逐日累计费用超支")
-    ax_b1.legend(loc="upper left", fontsize=7.4, ncol=2, frameon=True, facecolor="white", edgecolor="#CBD5E1")
-    ax_b1.tick_params(axis="x", labelsize=8.0)
+    ax_b1.legend(loc="upper left", fontsize=8.2, ncol=2, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+    ax_b1.tick_params(axis="x", labelsize=8.6)
 
     # Representative 4-day winter cold-snap window (Jan 16-19, days 8..11 of Jan 8-31 -> indices 8*144 : 12*144)
     s_win, e_win = 8 * 144, 12 * 144
@@ -1669,15 +1676,15 @@ def plot_fig10_shapley_and_ldr(ext: Dict[str, object]) -> List[Path]:
     ax_b2.axhline(1.2, color=C_RED, lw=1.1, ls=":", label="下限 1.2 MWh")
     ax_b2.axhline(10.8, color=C_GREEN, lw=1.1, ls=":", label="上限 10.8 MWh")
     ax_b2.set_xlim(t_days[0], t_days[-1])
-    ax_b2.set_ylim(0.5, 13.6)
+    ax_b2.set_ylim(0.5, 14.0)
     ax_b2.set_xticks([16, 17, 18, 19, 20])
     ax_b2.set_xticklabels(["1/16", "1/17", "1/18", "1/19", "1/20"])
-    ax_b2.set_xlabel("2025 年 1 月典型连续高负荷运行日（UTC+8）")
+    ax_b2.set_xlabel("2025 年 1 月典型连续高负荷运行日")
     ax_b2.set_ylabel("储能电量 SOC (MWh)")
     ax_b2.set_title("(b2) 连续高负荷日 10 min 实测储能 SOC 轨迹与边界贴合度对比")
-    ax_b2.legend(loc="upper center", fontsize=7.2, ncol=3, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+    ax_b2.legend(loc="upper center", fontsize=8.0, ncol=3, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
-    fig.suptitle("问题 3 合作博弈 Shapley 值精确归因（334 天）与因果截断仿射规则 LDR 对标验证（1 月 8–31 日）", y=1.03, fontsize=11.5, fontweight="bold")
+    fig.suptitle("问题 3 合作博弈 Shapley 值精确归因（334 天）与因果截断仿射规则 LDR 对标验证（1 月 8–31 日）", y=1.045, fontsize=12.0, fontweight="bold")
     return _save_fig(fig, "fig10_shapley_and_ldr")
 
 
@@ -1705,10 +1712,10 @@ def plot_fig11_price_cvar_quantile(ext: Dict[str, object]) -> List[Path]:
     ax1_r.plot(rhos, a_nobuf, color=C_GRAY, lw=1.8, ls="--", label="无储能纯弃电界 $\\alpha_{\\mathrm{P4}}^{\\mathrm{no-sto}}(\\rho)$ ($C_o=1.00$)")
 
     pts = [
-        (1.0, up["alpha_p2_baseline_pct"], "问题2基线\n$\\rho=1.000$", C_DARK, (-14, -44)),
-        (up["jan8_31"]["rho_norm_under_vs_over"], up["jan8_31"]["alpha_p4_norm_pct"], f"1月欠购\n$\\rho={up['jan8_31']['rho_norm_under_vs_over']:.3f}$", C_GREEN, (-62, 24)),
-        (up["eval_334d"]["rho_norm_under_vs_over"], up["eval_334d"]["alpha_p4_norm_pct"], f"全年欠购\n$\\rho={up['eval_334d']['rho_norm_under_vs_over']:.3f}$", C_AMBER, (14, -38)),
-        (up["realized_emergency_uplift"]["p4_2"]["rho_emg_raw"], up["realized_emergency_uplift"]["p4_2"]["alpha_p4_at_emg_raw_pct"], f"P4-2实测紧急\n$\\rho={up['realized_emergency_uplift']['p4_2']['rho_emg_raw']:.3f}$", C_ORANGE, (-76, -58)),
+        (1.0, up["alpha_p2_baseline_pct"], "问题2基线\n$\\rho=1.000$", C_DARK, (12, -52)),
+        (up["jan8_31"]["rho_norm_under_vs_over"], up["jan8_31"]["alpha_p4_norm_pct"], f"1月欠购\n$\\rho={up['jan8_31']['rho_norm_under_vs_over']:.3f}$", C_GREEN, (-70, 26)),
+        (up["eval_334d"]["rho_norm_under_vs_over"], up["eval_334d"]["alpha_p4_norm_pct"], f"全年欠购\n$\\rho={up['eval_334d']['rho_norm_under_vs_over']:.3f}$", C_AMBER, (20, -40)),
+        (up["realized_emergency_uplift"]["p4_2"]["rho_emg_raw"], up["realized_emergency_uplift"]["p4_2"]["alpha_p4_at_emg_raw_pct"], f"P4-2实测紧急\n$\\rho={up['realized_emergency_uplift']['p4_2']['rho_emg_raw']:.3f}$", C_ORANGE, (-86, -64)),
     ]
     for rx, ay, txt, col, (dx, dy) in pts:
         ax1.scatter([rx], [ay], color=col, s=58, zorder=6, edgecolor="white", linewidth=0.9)
@@ -1716,9 +1723,9 @@ def plot_fig11_price_cvar_quantile(ext: Dict[str, object]) -> List[Path]:
         ax1.annotate(
             f"{txt}\n({ay:.2f}%)",
             xy=(rx, ay), xytext=(dx, dy), textcoords="offset points",
-            fontsize=7.5, fontweight="bold", color=col,
-            arrowprops=dict(arrowstyle="->", color=col, lw=0.9),
-            bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=col, alpha=0.92),
+            fontsize=8.5, fontweight="bold", color=col, zorder=7,
+            arrowprops=dict(arrowstyle="->", color=col, lw=1.0),
+            bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor=col, alpha=0.96),
         )
 
     ax1.set_xlim(0.92, 1.48)
@@ -1730,7 +1737,7 @@ def plot_fig11_price_cvar_quantile(ext: Dict[str, object]) -> List[Path]:
     ax1.set_title("(a) 源荷价正相关下的广义报童临界分位数理论偏移")
     h1, l1 = ax1.get_legend_handles_labels()
     h2, l2 = ax1_r.get_legend_handles_labels()
-    ax1.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=7.8, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+    ax1.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=8.6, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
     # Panel (b): Mean-CVaR_{0.90} Cost vs Tail Risk Tradeoff Frontier (334d) with P4-2 inset zoom
     cvar42 = np.array([r["eval_334d"]["daily_cvar90_cost_yuan"] / 1e4 for r in fy42])
@@ -1747,19 +1754,19 @@ def plot_fig11_price_cvar_quantile(ext: Dict[str, object]) -> List[Path]:
     # Summary callout for P4-2 cluster on main axes + zoomed inset for exact P4-2 points
     ax2.annotate(
         "P4-2 集群 ($\\lambda\\in[0,0.50]$)\n见左上局部放大插图",
-        xy=(cvar42[0], cost42[0]), xytext=(8.52, 1506.0),
-        fontsize=7.6, color=C_ORANGE, fontweight="bold",
-        arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=0.9),
-        bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFF7ED", edgecolor=C_ORANGE, alpha=0.90),
+        xy=(cvar42[0], cost42[0]), xytext=(8.44, 1496.0),
+        fontsize=8.5, color=C_ORANGE, fontweight="bold",
+        arrowprops=dict(arrowstyle="->", color=C_ORANGE, lw=1.0),
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#FFF7ED", edgecolor=C_ORANGE, alpha=0.95),
     )
 
     for cv, ct, lm in zip(cvar43, cost43, lams43):
         tag = "P4-3 点预测 ($\\lambda=0$)" if lm == 0 else f"P4-3 $\\mathrm{{CVaR}}_{{0.90}}$ ($\\lambda={lm:.2f}$)"
         ax2.annotate(
             f"{tag}\n({cv:.2f}万, {ct:.1f}万)",
-            xy=(cv, ct), xytext=(18, -18 if lm == 0 else 12), textcoords="offset points",
-            fontsize=7.6, color=C_PURPLE, fontweight="bold",
-            arrowprops=dict(arrowstyle="->", color=C_PURPLE, lw=0.8),
+            xy=(cv, ct), xytext=(18, -20 if lm == 0 else 14), textcoords="offset points",
+            fontsize=8.5, color=C_PURPLE, fontweight="bold",
+            arrowprops=dict(arrowstyle="->", color=C_PURPLE, lw=0.9),
         )
 
     ax2.set_xlabel("日运行费用尾部风险 $\\mathrm{CVaR}_{0.90}$ (万元/天)")
@@ -1769,29 +1776,30 @@ def plot_fig11_price_cvar_quantile(ext: Dict[str, object]) -> List[Path]:
     ax2.set_xlim(x_all.min() - 0.14, x_all.max() + 0.18)
     ax2.set_ylim(y_all.min() - 12.0, y_all.max() + 18.0)
     ax2.set_title("(b) 问题 4 点预测电价 vs 历史电价情景均值-$\\mathrm{CVaR}_{0.90}$ 风险权衡")
-    ax2.legend(loc="lower right", fontsize=7.9, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+    ax2.legend(loc="lower right", fontsize=8.6, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
     # Zoomed inset for P4-2 (top-left empty space)
-    axins = ax2.inset_axes([0.10, 0.45, 0.44, 0.44])
+    axins = ax2.inset_axes([0.09, 0.44, 0.46, 0.46])
     axins.plot(cvar42, cost42, color=C_ORANGE, lw=2.0, marker="o", ms=6.2)
-    ins_offsets = {0.00: (8, -10), 0.15: (-58, 10), 0.30: (10, -10), 0.50: (-62, -2)}
+    ins_offsets = {0.00: (10, -10), 0.15: (-64, 10), 0.30: (10, -10), 0.50: (-68, -2)}
     for cv, ct, lm in zip(cvar42, cost42, lams42):
         dx, dy = ins_offsets.get(round(lm, 2), (6, 6))
         t_lbl = "$\\lambda=0$ (点预测)" if lm == 0 else f"$\\lambda={lm:.2f}$"
         axins.annotate(
             f"{t_lbl}\n{ct:.2f}万",
             xy=(cv, ct), xytext=(dx, dy), textcoords="offset points",
-            fontsize=6.9, color=C_DARK if lm == 0 else C_ORANGE, fontweight="bold" if lm in (0.0, 0.15) else "normal",
+            fontsize=8.0, color=C_DARK if lm == 0 else C_ORANGE, fontweight="bold" if lm in (0.0, 0.15) else "normal",
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.86),
             arrowprops=dict(arrowstyle="-", color=C_GRAY, lw=0.7),
         )
-    axins.set_xlim(cvar42.min() - 0.014, cvar42.max() + 0.024)
-    axins.set_ylim(cost42.min() - 1.3, cost42.max() + 1.5)
-    axins.tick_params(labelsize=6.8)
-    axins.set_title("P4-2 集群放大 (万元/天 vs 万元)", fontsize=7.6, fontweight="bold")
+    axins.set_xlim(cvar42.min() - 0.016, cvar42.max() + 0.026)
+    axins.set_ylim(cost42.min() - 1.4, cost42.max() + 1.6)
+    axins.tick_params(labelsize=7.8)
+    axins.set_title("P4-2 集群放大 (万元/天 vs 万元)", fontsize=8.6, fontweight="bold")
     axins.grid(True, alpha=0.25, ls="--")
     ax2.indicate_inset_zoom(axins, edgecolor=C_GRAY, alpha=0.7)
 
-    fig.suptitle("问题 4 源荷价耦合广义报童分位数偏移理论与电价 $\\mathrm{CVaR}_{0.90}$ 风险控制验证（2025 年）", y=1.03, fontsize=11.5, fontweight="bold")
+    fig.suptitle("问题 4 源荷价耦合广义报童分位数偏移理论与电价 $\\mathrm{CVaR}_{0.90}$ 风险控制验证（2025 年）", y=1.055, fontsize=12.0, fontweight="bold")
     return _save_fig(fig, "fig11_price_cvar_quantile")
 
 

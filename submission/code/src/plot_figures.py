@@ -143,15 +143,15 @@ def plot_fig1_seasonal_balance(metrics: Dict[str, object]) -> List[Path]:
         badge = f"P2总费 {c_p2:,.0f} 元 | P3总费 {c_p3:,.0f} 元\nP3 {emg_str}"
         ax.text(
             0.02, 0.96, badge,
-            transform=ax.transAxes, va="top", ha="left", fontsize=8.0,
-            bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="#CBD5E1", alpha=0.92),
+            transform=ax.transAxes, va="top", ha="left", fontsize=9.0,
+            bbox=dict(boxstyle="round,pad=0.32", facecolor="white", edgecolor="#CBD5E1", alpha=0.95),
         )
 
         ax.set_title(f"({chr(97 + idx_ax)}) {title_str}")
         ax.set_xlim(0, 24)
         ax.set_xticks([0, 4, 8, 12, 16, 20, 24])
         ax.set_xticklabels(["0:00", "4:00", "8:00", "12:00", "16:00", "20:00", "24:00"])
-        ymax = max(float(np.max(pv_used_kw + q3_kw + ud3_kw + emg3_kw)), float(np.max(load_kw))) * 1.18
+        ymax = max(float(np.max(pv_used_kw + q3_kw + ud3_kw + emg3_kw)), float(np.max(load_kw))) * 1.26
         ax.set_ylim(0, ymax)
         if idx_ax % 2 == 0:
             ax.set_ylabel("功率 (kW)")
@@ -160,11 +160,11 @@ def plot_fig1_seasonal_balance(metrics: Dict[str, object]) -> List[Path]:
 
     fig.legend(
         handles_for_legend, labels_for_legend,
-        loc="upper center", ncol=3, frameon=True,
+        loc="upper center", ncol=3, frameon=True, fontsize=9.2,
         facecolor="#F8FAFC", edgecolor="#CBD5E1",
-        bbox_to_anchor=(0.5, 1.07),
+        bbox_to_anchor=(0.5, 1.075),
     )
-    fig.suptitle("四季典型日微网交流母线功率平衡与日前/滚动购电策略对比（注：供给堆叠高于负载曲线部分为储能充电功率）", y=1.12, fontsize=12, fontweight="bold")
+    fig.suptitle("四季典型日微网交流母线功率平衡与日前/滚动购电策略对比（注：供给堆叠高于负载曲线部分为储能充电功率）", y=1.135, fontsize=12.5, fontweight="bold")
     return save_fig(fig, "fig1_seasonal_balance")
 
 
@@ -305,17 +305,17 @@ def plot_fig3_algorithm_comparison(metrics: Dict[str, object]) -> List[Path]:
             ax1.text(
                 bx.get_x() + bx.get_width() / 2, val + 0.6,
                 f"{val:.1f}万\n(+{reg:.2f}%)\n{ms:.0f}ms",
-                ha="center", va="bottom", fontsize=7.5, color=C_DARK,
+                ha="center", va="bottom", fontsize=8.2, color=C_DARK,
             )
 
     orc_p2 = hr["P2"]["oracle"]["oracle_total_cost_yuan"] / 1e4
     ax1.axhline(orc_p2, color=C_DARK, ls="--", lw=1.4, label=f"全知 Oracle 下界（{orc_p2:.2f} 万元）")
     ax1.set_xticks(x)
     ax1.set_xticklabels(groups)
-    ax1.set_ylim(100, 146)
+    ax1.set_ylim(100, 148)
     ax1.set_ylabel("24 天实际总购电费用 (万元)")
     ax1.set_title("(a) 1 月 8–31 日三流派严格因果赛马（含 Oracle 差距与单日耗时）")
-    ax1.legend(loc="upper right", fontsize=7.8, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+    ax1.legend(loc="upper right", fontsize=8.6, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
     # --- Panel (b): Full-Year 334-Day Cost Stack & Emergency Purchase ---
     p2e = metrics["problem2"]["eval_summary"]
@@ -351,35 +351,39 @@ def plot_fig3_algorithm_comparison(metrics: Dict[str, object]) -> List[Path]:
     ax2.scatter(xp, oracles, marker="_", s=380, linewidths=2.5, color=C_DARK, zorder=6, label="全知 Oracle 理论下界")
 
     for i in range(4):
-        ax2.text(xp[i], tot_costs[i] + 18, f"{tot_costs[i]:.1f} 万", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=C_DARK)
+        ax2.text(xp[i], tot_costs[i] + 18, f"{tot_costs[i]:.1f} 万", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color=C_DARK)
 
     # Cost reduction arrows P2->P3 and P4-2->P4-3
     p23_save_pct = 100.0 * (tot_costs[0] - tot_costs[1]) / tot_costs[0]
     p4_save_pct = 100.0 * (tot_costs[2] - tot_costs[3]) / tot_costs[2]
-    ax2.annotate(f"滚动降本\n-{p23_save_pct:.2f}%", xy=(1, tot_costs[1] + 70), xytext=(0.95, 1655),
-                 ha="center", fontsize=8.2, fontweight="bold", color=C_GREEN,
+    ax2.annotate(f"滚动降本\n-{p23_save_pct:.2f}%", xy=(1, tot_costs[1] + 75), xytext=(0.95, 1665),
+                 ha="center", fontsize=8.6, fontweight="bold", color=C_GREEN,
                  arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.3))
-    ax2.annotate(f"滚动降本\n-{p4_save_pct:.2f}%", xy=(3, tot_costs[3] + 70), xytext=(2.85, 1715),
-                 ha="center", fontsize=8.2, fontweight="bold", color=C_GREEN,
+    ax2.annotate(f"滚动降本\n-{p4_save_pct:.2f}%", xy=(3, tot_costs[3] + 75), xytext=(2.85, 1725),
+                 ha="center", fontsize=8.6, fontweight="bold", color=C_GREEN,
                  arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=1.3))
 
     ax2_r = ax2.twinx()
     ax2_r.spines["top"].set_visible(False)
     l_emg, = ax2_r.plot(xp, emg_mwh, color="#991B1B", marker="D", ms=6.5, lw=1.8, ls="-", label="全年紧急购电量 (MWh)")
     for i in range(4):
-        ax2_r.text(xp[i] + 0.14, emg_mwh[i] + 8, f"{emg_mwh[i]:.1f}", fontsize=7.8, color="#991B1B")
+        ax2_r.text(
+            xp[i] + 0.14, emg_mwh[i] + 8, f"{emg_mwh[i]:.1f}",
+            fontsize=8.6, fontweight="bold", color="#991B1B", zorder=7,
+            bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="none", alpha=0.88),
+        )
     ax2_r.set_ylim(0, 520)
     ax2_r.set_ylabel("全年紧急购电量 (MWh)", color="#991B1B")
 
     ax2.set_xticks(xp)
     ax2.set_xticklabels(scen_labels)
-    ax2.set_ylim(0, 2150)
+    ax2.set_ylim(0, 2180)
     ax2.set_ylabel("334 天实际总费用 (万元)")
     ax2.set_title("(b) 全年 334 天费用结构、Oracle 下界与紧急购电降幅对比")
     h_b, l_b = ax2.get_legend_handles_labels()
-    ax2.legend(h_b + [l_emg], l_b + [l_emg.get_label()], loc="upper left", ncol=2, fontsize=7.5, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+    ax2.legend(h_b + [l_emg], l_b + [l_emg.get_label()], loc="upper left", ncol=2, fontsize=8.4, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
-    fig.suptitle("算法流派离线赛马优选与全周期多情景经济性及风险对比", y=1.03, fontsize=11.5, fontweight="bold")
+    fig.suptitle("算法流派离线赛马优选与全周期多情景经济性及风险对比", y=1.055, fontsize=12.0, fontweight="bold")
     return save_fig(fig, "fig3_algorithm_comparison")
 
 
@@ -827,7 +831,7 @@ def plot_fig7_cumulative_cost_evolution(metrics: Dict[str, object]) -> List[Path
 
     # Separate close endpoint labels cleanly
     x_end = eval_dates[-1] + pd.Timedelta(days=3)
-    for ax_cur, items, min_gap in [(ax1, y_end_costs, 58.0), (ax2, y_end_emgs, 20.0)]:
+    for ax_cur, items, min_gap in [(ax1, y_end_costs, 72.0), (ax2, y_end_emgs, 22.0)]:
         sorted_items = sorted(items, key=lambda t: t[0])
         placed_y: List[float] = []
         for val, col, txt in sorted_items:
@@ -835,7 +839,7 @@ def plot_fig7_cumulative_cost_evolution(metrics: Dict[str, object]) -> List[Path
             if placed_y and (y_pos - placed_y[-1]) < min_gap:
                 y_pos = placed_y[-1] + min_gap
             placed_y.append(y_pos)
-            ax_cur.text(x_end, y_pos, txt, va="center", ha="left", fontsize=8.0, fontweight="bold", color=col)
+            ax_cur.text(x_end, y_pos, txt, va="center", ha="left", fontsize=8.8, fontweight="bold", color=col)
 
     # Savings callout badges
     c2_tot = float(metrics["problem2"]["eval_summary"]["actual_total_cost_yuan"])
@@ -843,12 +847,12 @@ def plot_fig7_cumulative_cost_evolution(metrics: Dict[str, object]) -> List[Path
     c42_tot = float(metrics["problem4"]["p4_2"]["eval_summary"]["actual_total_cost_yuan"])
     c43_tot = float(metrics["problem4"]["p4_3"]["eval_summary"]["actual_total_cost_yuan"])
     ax1.text(
-        0.03, 0.72,
+        0.03, 0.70,
         f"滚动 MPC 全年净省：\n"
         f"• 固定电价 P2→P3：-{(c2_tot - c3_tot)/1e4:.2f} 万元 (-{100*(c2_tot-c3_tot)/c2_tot:.2f}%)\n"
         f"• 波动电价 P4-2→P4-3：-{(c42_tot - c43_tot)/1e4:.2f} 万元 (-{100*(c42_tot-c43_tot)/c42_tot:.2f}%)",
-        transform=ax1.transAxes, va="top", ha="left", fontsize=8.0, color=C_DARK,
-        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8FAFC", edgecolor="#CBD5E1", alpha=0.94),
+        transform=ax1.transAxes, va="top", ha="left", fontsize=8.8, color=C_DARK,
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8FAFC", edgecolor="#CBD5E1", alpha=0.95),
     )
 
     e2_kwh = float(metrics["problem2"]["eval_summary"]["emergency_kwh"])
@@ -856,32 +860,32 @@ def plot_fig7_cumulative_cost_evolution(metrics: Dict[str, object]) -> List[Path
     e42_kwh = float(metrics["problem4"]["p4_2"]["eval_summary"]["emergency_kwh"])
     e43_kwh = float(metrics["problem4"]["p4_3"]["eval_summary"]["emergency_kwh"])
     ax2.text(
-        0.03, 0.72,
+        0.03, 0.70,
         f"5 倍紧急购电量降幅：\n"
         f"• 固定电价 P2→P3：-{100*(e2_kwh-e3_kwh)/e2_kwh:.1f}%\n"
         f"• 波动电价 P4-2→P4-3：-{100*(e42_kwh-e43_kwh)/e42_kwh:.1f}%",
-        transform=ax2.transAxes, va="top", ha="left", fontsize=8.0, color=C_DARK,
-        bbox=dict(boxstyle="round,pad=0.35", facecolor="#FFF7ED", edgecolor="#FED7AA", alpha=0.94),
+        transform=ax2.transAxes, va="top", ha="left", fontsize=8.8, color=C_DARK,
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#FFF7ED", edgecolor="#FED7AA", alpha=0.95),
     )
 
-    x_max = eval_dates[-1] + pd.Timedelta(days=48)
+    x_max = eval_dates[-1] + pd.Timedelta(days=52)
     for ax_cur in (ax1, ax2):
         ax_cur.set_xlim(eval_dates[0], x_max)
         ax_cur.set_xticks(month_ticks)
-        ax_cur.set_xticklabels(month_lbls, fontsize=8.2)
+        ax_cur.set_xticklabels(month_lbls, fontsize=9.0)
         ax_cur.set_xlabel("评估日期（2025 年 2 月–12 月）")
 
-    ax1.set_ylim(0, max(c42_tot, c2_tot) / 1e4 * 1.13)
+    ax1.set_ylim(0, max(c42_tot, c2_tot) / 1e4 * 1.15)
     ax1.set_ylabel("累积实际总购电费用 (万元)")
     ax1.set_title("(a) 334 天评估期四大策略累积实际运行成本演化轨迹")
-    ax1.legend(loc="upper left", fontsize=8.0, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+    ax1.legend(loc="upper left", fontsize=8.8, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
     ax2.set_ylim(0, max(e2_kwh, e42_kwh) / 1e3 * 1.18)
     ax2.set_ylabel("累积 5 倍紧急购电量 (MWh)")
     ax2.set_title("(b) 334 天评估期四大策略累积紧急购电量演化对比")
-    ax2.legend(loc="upper left", fontsize=8.0, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+    ax2.legend(loc="upper left", fontsize=8.8, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
-    fig.suptitle("全周期（2025.2.1–12.31）四大策略累积购电费用与高倍率紧急购电演化轨迹对比（路线 A v2）", y=1.03, fontsize=11.5, fontweight="bold")
+    fig.suptitle("全周期（2025.2.1–12.31）四大策略累积购电费用与高倍率紧急购电演化轨迹对比（路线 A v2）", y=1.055, fontsize=12.0, fontweight="bold")
     return save_fig(fig, "fig7_cumulative_cost_evolution")
 
 
@@ -954,7 +958,7 @@ def plot_fig8_emergency_heatmap() -> List[Path]:
         ax_cur.set_xticklabels([f"{h:02d}h" for h in h_ticks], fontsize=8.2)
         ax_cur.set_yticks(np.arange(11))
         ax_cur.set_yticklabels(m_labels, fontsize=8.5)
-        ax_cur.set_xlabel("日内整点小时时段 (北京时间)")
+        ax_cur.set_xlabel("日内整点小时时段")
         ax_cur.set_title(title_str)
         ax_cur.grid(False)
 
@@ -964,6 +968,190 @@ def plot_fig8_emergency_heatmap() -> List[Path]:
 
     fig.suptitle("334 天评估期“月份 × 24 小时”紧急购电时空分布对比（P2 日前 vs P3 四时刻滚动 MPC）", y=1.03, fontsize=11.5, fontweight="bold")
     return save_fig(fig, "fig8_emergency_heatmap")
+
+
+def _load_or_build_v1_dec21_cache() -> Dict[str, np.ndarray]:
+    """
+    Loads cached v1 2025-12-21 trajectories for P3 & P4-3, or computes them once
+    via microgrid_core.run_full_year_route_a(..., strategy_version='v1') without
+    modifying any primary result files or metrics.json.
+    """
+    cache_path = TRAJ_DIR / "v1_dec21_comparison.npz"
+    if cache_path.exists():
+        return dict(np.load(cache_path))
+
+    import microgrid_core as mc
+
+    data = mc.load_full_year_data()
+    sl = slice(mc.EVAL_START_IDX, len(data["date_strs"]))
+    eval_dates = data["date_strs"][sl]
+    idx_1221 = eval_dates.index("2025-12-21")
+
+    res_p3_v1 = mc.run_full_year_route_a(
+        data, use_att3=True, fluctuating_price=False, adj_hours=(6, 12, 18), strategy_version="v1"
+    )
+    res_p43_v1 = mc.run_full_year_route_a(
+        data, use_att3=True, fluctuating_price=True, adj_hours=(6, 12, 18), strategy_version="v1"
+    )
+
+    payload = {
+        "p3_v1_E_start": np.array([res_p3_v1["E_start"][sl][idx_1221]], dtype=float),
+        "p3_v1_E_slots": res_p3_v1["E_slots"][sl][idx_1221],
+        "p3_v1_emg": res_p3_v1["emg"][sl][idx_1221],
+        "p3_v1_cost": np.array([res_p3_v1["actual_total_cost_day"][sl][idx_1221]], dtype=float),
+        "p43_v1_E_start": np.array([res_p43_v1["E_start"][sl][idx_1221]], dtype=float),
+        "p43_v1_E_slots": res_p43_v1["E_slots"][sl][idx_1221],
+        "p43_v1_emg": res_p43_v1["emg"][sl][idx_1221],
+        "p43_v1_cost": np.array([res_p43_v1["actual_total_cost_day"][sl][idx_1221]], dtype=float),
+    }
+    np.savez(cache_path, **payload)
+    return payload
+
+
+def plot_fig12_v1_v2_comparison() -> List[Path]:
+    """
+    Figure 12: Extreme High-Load Day (2025.12.21) v1 vs v2 Storage SOC Trajectory
+    & Evening/Morning Peak Emergency Purchase Comparison.
+    """
+    v1_cache = _load_or_build_v1_dec21_cache()
+    eval_dates = pd.date_range("2025-02-01", "2025-12-31", freq="D").strftime("%Y-%m-%d").tolist()
+    idx_1221 = eval_dates.index("2025-12-21")
+
+    p3_v2 = np.load(TRAJ_DIR / "problem3_p3a.npz")
+    p43_v2 = np.load(TRAJ_DIR / "problem4_p43a.npz")
+
+    t_soc = np.arange(145) / 6.0  # 0.0 .. 24.0 h
+    soc_p3_v1 = np.concatenate([v1_cache["p3_v1_E_start"], v1_cache["p3_v1_E_slots"]]) / 1e3
+    soc_p3_v2 = np.concatenate([[p3_v2["E_start"][idx_1221]], p3_v2["E_slots"][idx_1221]]) / 1e3
+    soc_p43_v1 = np.concatenate([v1_cache["p43_v1_E_start"], v1_cache["p43_v1_E_slots"]]) / 1e3
+    soc_p43_v2 = np.concatenate([[p43_v2["E_start"][idx_1221]], p43_v2["E_slots"][idx_1221]]) / 1e3
+
+    emg_p3_v1 = v1_cache["p3_v1_emg"]
+    emg_p3_v2 = p3_v2["emg"][idx_1221]
+    emg_p43_v1 = v1_cache["p43_v1_emg"]
+    emg_p43_v2 = p43_v2["emg"][idx_1221]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 5.2), constrained_layout=True)
+
+    # --- Panel (a): 24h SOC trajectory (v1 vs v2) with evening-peak zoom inset ---
+    ax1.axvspan(18.0, 21.0, color="#FEF3C7", alpha=0.55, label="晚高峰窗口 (18:00–21:00)")
+    ax1.axhline(1.2, color="#DC2626", lw=1.1, ls=":", label="SOC 下限 1.2 MWh")
+    ax1.axhline(10.8, color=C_GREEN, lw=1.1, ls=":", label="SOC 上限 10.8 MWh")
+
+    ax1.plot(t_soc, soc_p3_v1, color=C_SKY, lw=1.8, ls="--", label="P3 基线 v1")
+    ax1.plot(t_soc, soc_p3_v2, color=C_BLUE, lw=2.3, ls="-", label="P3 正式版 v2（晚峰前保底）")
+    ax1.plot(t_soc, soc_p43_v1, color=C_AMBER, lw=1.6, ls="-.", label="P4-3 基线 v1")
+    ax1.plot(t_soc, soc_p43_v2, color=C_ORANGE, lw=2.0, ls="-", label="P4-3 正式版 v2（保底+价格感知）")
+
+    ax1.set_xlim(0.0, 24.0)
+    ax1.set_ylim(0.5, 12.6)
+    ax1.set_xticks([0, 3, 6, 9, 12, 15, 18, 21, 24])
+    ax1.set_xticklabels(["0:00", "3:00", "6:00", "9:00", "12:00", "15:00", "18:00", "21:00", "24:00"])
+    ax1.set_xlabel("冬至高负荷日（2025.12.21）运行时刻")
+    ax1.set_ylabel("储能电量 SOC (MWh)")
+    ax1.set_title("(a) 2025.12.21 全天 10 min 储能 SOC 轨迹对比 (v1 vs v2)")
+    ax1.legend(loc="lower left", fontsize=8.2, ncol=2, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+
+    # Clean white backdrop behind zoomed inset so main-panel curves/lines never cross inset ticks
+    inset_bg = mpatches.FancyBboxPatch(
+        (0.495, 0.435), 0.495, 0.545,
+        boxstyle="round,pad=0.012,rounding_size=0.02",
+        transform=ax1.transAxes, facecolor="white", edgecolor="#CBD5E1",
+        linewidth=0.9, alpha=0.96, zorder=6,
+    )
+    ax1.add_patch(inset_bg)
+
+    # Zoomed inset for evening ramp (18:30 - 20:50) placed cleanly in upper-right space
+    axins = ax1.inset_axes([0.56, 0.50, 0.41, 0.42], zorder=7)
+    axins.axvspan(18.5, 20.85, color="#FEF3C7", alpha=0.45)
+    axins.axhline(1.2, color="#DC2626", lw=1.0, ls=":")
+    axins.plot(t_soc, soc_p3_v1, color=C_SKY, lw=1.9, ls="--", label="v1")
+    axins.plot(t_soc, soc_p3_v2, color=C_BLUE, lw=2.3, ls="-", label="v2 (P3/P4-3 晚峰重合)")
+    axins.set_xlim(18.5, 20.85)
+    axins.set_ylim(1.0, 10.6)
+    axins.set_xticks([18.5, 19.0, 19.5, 20.0, 20.5])
+    axins.set_xticklabels(["18:30", "19:00", "19:30", "20:00", "20:30"], fontsize=8.0)
+    axins.tick_params(axis="y", labelsize=8.0)
+    axins.set_title("晚峰放大：v2 多留存 +183.5 kWh", fontsize=8.6, fontweight="bold", color=C_DARK, pad=4)
+    axins.grid(True, alpha=0.25, ls="--")
+    axins.annotate(
+        "20:30 仍余 1.86 MWh\n(v1 仅 1.68 MWh)",
+        xy=(20.5, soc_p3_v2[123]), xytext=(18.56, 3.0),
+        fontsize=8.0, color=C_BLUE, fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="none", alpha=0.85),
+        arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=1.0),
+    )
+
+    # --- Panel (b): Active emergency-purchase slots on 2025.12.21 (P3 v1 vs v2) ---
+    # Select all slots with any non-zero emergency purchase on 2025.12.21 in P3
+    active_slots = [i for i in range(144) if (emg_p3_v1[i] > 1e-2 or emg_p3_v2[i] > 1e-2)]
+    slot_labels = [f"{((i + 1) * 10) // 60:02d}:{((i + 1) * 10) % 60:02d}" for i in active_slots]
+    v1_vals = np.array([emg_p3_v1[i] for i in active_slots])
+    v2_vals = np.array([emg_p3_v2[i] for i in active_slots])
+
+    x = np.arange(len(active_slots))
+    w = 0.38
+    # Split boundary between morning (slot < 108) and evening (slot >= 108)
+    n_morn = sum(1 for i in active_slots if i < 108)
+
+    ax2.axvspan(n_morn - 0.5, len(active_slots) - 0.5, color="#FEF3C7", alpha=0.55, zorder=0)
+    ax2.axvline(n_morn - 0.5, color=C_GRAY, lw=1.2, ls="--", zorder=2)
+
+    ax2.bar(x - w / 2, v1_vals, width=w, color=C_ORANGE, edgecolor=C_DARK, lw=0.6, alpha=0.88, label="v1 基线紧急购电量", zorder=3)
+    ax2.bar(x + w / 2, v2_vals, width=w, color=C_BLUE, edgecolor=C_DARK, lw=0.6, alpha=0.92, label="v2 正式版紧急购电量", zorder=3)
+
+    # Annotate key peak reductions (10:00 morning peak & 20:40 evening peak) cleanly below header band
+    for idx_pos, slot_idx in enumerate(active_slots):
+        if slot_idx == 59:  # 10:00
+            drop_pct = 100.0 * (v1_vals[idx_pos] - v2_vals[idx_pos]) / v1_vals[idx_pos]
+            ax2.annotate(
+                f"10:00 削峰\n{v1_vals[idx_pos]:.0f}→{v2_vals[idx_pos]:.0f}\n(-{drop_pct:.0f}%)",
+                xy=(x[idx_pos] + w / 2, v2_vals[idx_pos]),
+                xytext=(x[idx_pos] - 1.55, 285.0),
+                ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=C_BLUE,
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="none", alpha=0.85),
+                arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=1.0, connectionstyle="arc3,rad=-0.15"),
+            )
+        elif slot_idx == 123:  # 20:40
+            drop_pct = 100.0 * (v1_vals[idx_pos] - v2_vals[idx_pos]) / v1_vals[idx_pos]
+            ax2.annotate(
+                f"20:40 削峰\n{v1_vals[idx_pos]:.0f}→{v2_vals[idx_pos]:.0f} (-{drop_pct:.0f}%)",
+                xy=(x[idx_pos] + w / 2, v2_vals[idx_pos]),
+                xytext=(x[idx_pos] + 0.9, 320.0),
+                ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=C_BLUE,
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="#FEF3C7", edgecolor="none", alpha=0.85),
+                arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=1.0),
+            )
+
+    ax2.text(n_morn / 2 - 0.5, 425, "早高峰缺电时段", ha="center", va="top", fontsize=9.0, fontweight="bold", color=C_DARK)
+    ax2.text((n_morn + len(active_slots) - 1) / 2, 425, "晚高峰缺电时段\n(P3/P4-3 晚峰同构)", ha="center", va="top", fontsize=8.6, fontweight="bold", color="#92400E")
+
+    p3_day_drop = 100.0 * (emg_p3_v1.sum() - emg_p3_v2.sum()) / emg_p3_v1.sum()
+    p43_day_drop = 100.0 * (emg_p43_v1.sum() - emg_p43_v2.sum()) / emg_p43_v1.sum()
+    p3_save_yuan = float(v1_cache["p3_v1_cost"][0] - p3_v2["actual_total_cost_day"][idx_1221])
+    p43_save_yuan = float(v1_cache["p43_v1_cost"][0] - p43_v2["actual_total_cost_day"][idx_1221])
+    summary_txt = (
+        f"2025.12.21 全日紧急购电削减：\n"
+        f"• P3：{emg_p3_v1.sum():.1f} → {emg_p3_v2.sum():.1f} kWh（-{p3_day_drop:.1f}%，省 {p3_save_yuan:,.0f} 元）\n"
+        f"• P4-3：{emg_p43_v1.sum():.1f} → {emg_p43_v2.sum():.1f} kWh（-{p43_day_drop:.1f}%，省 {p43_save_yuan:,.0f} 元）"
+    )
+    ax2.text(
+        0.02, 0.97, summary_txt,
+        transform=ax2.transAxes, ha="left", va="top", fontsize=8.2,
+        bbox=dict(boxstyle="round,pad=0.32", facecolor="white", edgecolor="#94A3B8", alpha=0.96),
+        zorder=6,
+    )
+
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(slot_labels, rotation=32, ha="right", fontsize=8.5)
+    ax2.set_ylim(0.0, 545.0)
+    ax2.set_xlabel("2025.12.21 触发紧急购电的 10 min 时段")
+    ax2.set_ylabel("单时段 5 倍紧急购电量 (kWh)")
+    ax2.set_title("(b) 2025.12.21 早/晚峰逐时段紧急购电量削减对比 (v1 vs v2)")
+    ax2.legend(loc="upper right", fontsize=8.4, frameon=True, facecolor="white", edgecolor="#CBD5E1")
+
+    fig.suptitle("策略迭代验证：冬至典型高负荷日（2025.12.21）v1 基线与 v2 正式版 SOC 轨迹及缺电削减对比", y=1.055, fontsize=12.0, fontweight="bold")
+    return save_fig(fig, "fig12_v1_v2_comparison")
 
 
 def main() -> None:
@@ -980,6 +1168,7 @@ def main() -> None:
     generated.extend(plot_fig6_forecast_error_decay())
     generated.extend(plot_fig7_cumulative_cost_evolution(metrics))
     generated.extend(plot_fig8_emergency_heatmap())
+    generated.extend(plot_fig12_v1_v2_comparison())
     generated.extend(plot_system_architecture())
 
     print(f"[plot_figures] Generated {len(generated)} files in {FIG_DIR}:")
