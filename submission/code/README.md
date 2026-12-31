@@ -21,7 +21,7 @@ submission/code/
 │   ├── run_sensitivity.py    # 334 天全局双参数灵敏度扫描（生成 results/sensitivity_cache.json）
 │   ├── audit.py              # 独立物理守恒、储能边界与分段计费逐格审计脚本（47,096 项检验）
 │   ├── build_tables.py       # 自动生成基础结果 LaTeX 表格片段与 paper/metrics.tex
-│   ├── plot_figures.py       # 生成 9 幅 300 DPI 基础科研图表（PDF + PNG）
+│   ├── plot_figures.py       # 生成 10 幅 300 DPI 基础科研图表（PDF + PNG）
 │   └── optimization_extensions.py # LDR 对标、Shapley 归因、电价 CVaR 与退化 Pareto 前沿（生成 3 张扩展表、3 幅扩展图与 ext_metrics.tex）
 └── paper/                    # 论文 LaTeX 源文件（不含编译中间产物）
     ├── main.tex              # 论文主文档（《最优化原理与方法》课程结课论文版）
@@ -31,7 +31,7 @@ submission/code/
     ├── eda_metrics.tex       # 探索性分析统计宏（由 eda_stats.py 生成）
     ├── ext_metrics.tex       # 扩展实验数值宏（由 optimization_extensions.py 生成）
     ├── tables/               # 自动生成的表格 .tex 片段（连同正文符号表共 19 张基础表 + 3 张扩展表）
-    └── figures/              # 自动生成的 12 幅科研图件（PNG/PDF）
+    └── figures/              # 自动生成的 13 幅科研图件（PNG/PDF）
 ```
 
 ## 2. 运行环境准备
@@ -84,4 +84,4 @@ latexmk -xelatex -interaction=nonstopmode -cd paper/main.tex
 ## 5. 预期验收标准
 
 1. `src/audit.py` 输出 `total_checks_passed=47096, total_errors=0, total_warnings=0`，且 `results/result1.xlsx`–`result4-3.xlsx` 与模板格式、物理守恒及 `results/metrics.json` 完全一致（最大浮点偏差 $< 10^{-8}$）。
-2. `latexmk -xelatex -interaction=nonstopmode -cd paper/main.tex` 返回退出码 `0`，生成 45 页完整论文 `paper/main.pdf`，且 `paper/main.log` 无错误、无缺失字符、零 Overfull 表格与公式溢出。
+2. `latexmk -xelatex -interaction=nonstopmode -cd paper/main.tex` 返回退出码 `0`，生成 51 页完整论文 `paper/main.pdf`，且 `paper/main.log` 无错误、无缺失字符、零 Overfull 表格与公式溢出。

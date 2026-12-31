@@ -973,9 +973,13 @@ def main() -> int:
     total_warnings = sum(len(b.warnings) for b in books)
     total_checks = sum(b.checks_passed for b in books)
 
-    print("=" * 78)
-    print(f"INDEPENDENT AUDIT REPORT (target_dir={target_dir})")
-    print("=" * 78)
+    try:
+        rel_target = target_dir.relative_to(ROOT).as_posix()
+    except ValueError:
+        rel_target = target_dir.name
+
+    print(f"INDEPENDENT AUDIT REPORT (target_dir={rel_target})")
+    print()
     for b in books:
         status = "PASS" if len(b.errors) == 0 else "FAIL"
         print(f"[{status}] {b.label:14s} | checks_passed={b.checks_passed:6d} | errors={len(b.errors)} | warnings={len(b.warnings)}")
@@ -986,12 +990,12 @@ def main() -> int:
         for e in b.errors[:15]:
             print(f"    ERROR: {e}")
 
-    print("-" * 78)
+    print()
     print(f"SUMMARY: total_checks_passed={total_checks}, total_errors={total_errors}, total_warnings={total_warnings}")
-    print("=" * 78)
+    print()
 
     report = {
-        "target_dir": str(target_dir),
+        "target_dir": rel_target,
         "total_checks_passed": total_checks,
         "total_errors": total_errors,
         "total_warnings": total_warnings,
